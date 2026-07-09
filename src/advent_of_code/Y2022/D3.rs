@@ -1,7 +1,3 @@
-use std::collections::HashSet;
-use std::str::Chars;
-use clap::builder::TypedValueParser;
-
 pub fn run() {
     println!("  ├─ Day 3 - Rucksack Reorganization");
 
@@ -10,7 +6,7 @@ pub fn run() {
 
     let priorities = input.lines().map(|l| {
         let mut sum = 0;
-        let mut chars: Vec<char> = l.chars().collect();
+        let chars: Vec<char> = l.chars().collect();
 
         let mut p1 = 0;
         let mut p2 = l.len()/2;
@@ -37,7 +33,7 @@ pub fn run() {
         let mut i = 0;
         while i < 52 {
 
-            let mask = (1 << i);
+            let mask = 1 << i;
             let applied = similar & mask;
             if applied == mask { sum += i + 1; }
 

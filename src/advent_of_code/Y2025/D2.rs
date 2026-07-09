@@ -53,7 +53,7 @@ impl Range {
     fn compute_invalid(&self) -> Vec<InvalidInRange> {
         let mut invalid = Vec::new();
 
-        for n in (self.min..=self.max) {
+        for n in self.min..=self.max {
             let digit_count = (n.checked_ilog10().unwrap_or(0) + 1) as usize;
 
             'chunking: for c in 2..=digit_count {

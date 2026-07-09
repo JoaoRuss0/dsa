@@ -26,7 +26,7 @@ impl Machine {
         let wiring_s = wiring_joltage_split[0].split(") (").collect::<Vec<&str>>();
         let joltage_s = wiring_joltage_split[1];
 
-        let mut light_diagram = LightDiagram::from(&light_split[0][1..]);
+        let light_diagram = LightDiagram::from(&light_split[0][1..]);
 
         let mut button_wiring = Vec::new();
         for w in wiring_s {

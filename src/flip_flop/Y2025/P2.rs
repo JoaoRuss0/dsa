@@ -39,7 +39,7 @@ fn calculate_peaks(movements: Vec<char>) -> Vec<(i64, i64, i64)> {
 
     let mut last = (movements[0], 0);
 
-    for (i, &movement) in movements.iter().enumerate() {
+    for &movement in movements.iter() {
         let signal = get_signal(movement);
         let times: i64 = match last.0 == movement {
             true => last.1 + 1,

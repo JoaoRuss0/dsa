@@ -46,7 +46,7 @@ impl From<&str> for Shape {
             "A" | "X" => Shape::Rock,
             "B" | "Y" => Shape::Paper,
             "C" | "Z" => Shape::Scissors,
-            _ => panic!(format!("Unknown value: {}", value))
+            _ => panic!("Unknown value: {}", value)
         }
     }
 }
@@ -63,7 +63,7 @@ impl From<&str> for Outcome {
             "X" => Outcome::Lost,
             "Y" => Outcome::Tied,
             "Z" => Outcome::Won,
-            _ => panic!(format!("Unknown value: {}", value))
+            _ => panic!("Unknown value: {}", value)
         }
     }
 }

@@ -124,7 +124,7 @@ impl Point {
     }
 
     fn area(&self, other: &Self) -> u64 {
-        ((self.x.abs_diff(other.x) + 1) * (self.y.abs_diff(other.y) + 1))
+        (self.x.abs_diff(other.x) + 1) * (self.y.abs_diff(other.y) + 1)
     }
 }
 
