@@ -34,6 +34,7 @@ pub fn execute() {
     Y2022::D4::run();
     Y2022::D5::run();
     Y2022::D6::run();
+    Y2022::D7::run();
 
     // println!("Year 2023");
     // Y2023::D1::run();
