@@ -15,9 +15,10 @@ Jetbrains File Template:
 #set($parent = "")
 #set($grandparent = "")
 #set($seg = "")
+
 #foreach($seg in $DIR_PATH.split("/"))
-#set($grandparent = $parent)
-#set($parent = $seg)
+    #set($grandparent = $parent)
+    #set($parent = $seg)
 #end
 
 #set($colon                 = $TITLE.indexOf(":"))
@@ -28,7 +29,7 @@ Jetbrains File Template:
 #set($NAME_OF_PROBLEM       = $TITLE.substring($nameAt, $nameEnd))
 
 pub fn run() {
-println!("  ├─ Day ${DAY_OF_PROBLEM} - ${NAME_OF_PROBLEM}");
+    println!("  ├─ Day ${DAY_OF_PROBLEM} - ${NAME_OF_PROBLEM}");
 
     let path = "input/$grandparent/$parent/D${DAY_OF_PROBLEM}.txt";
     let input = std::fs::read_to_string(path).unwrap();
