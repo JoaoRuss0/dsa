@@ -1,7 +1,5 @@
 use crate::everybody_codes::quest::Quest;
 
-/// An Everybody Codes event. Its quests are private to its module, and these fields are private
-/// here, so code elsewhere can only run all of it.
 pub struct Event {
     name: &'static str,
     quests: &'static [&'static dyn Quest],
