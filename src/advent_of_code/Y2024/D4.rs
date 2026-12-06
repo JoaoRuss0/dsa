@@ -73,7 +73,7 @@ impl Grid {
         let mut count = 0;
 
         for i in 0..self.inner.len() {
-            for (j, &c) in self.inner.get(i).unwrap().into_iter().enumerate() {
+            for (j, &c) in self.inner.get(i).unwrap().iter().enumerate() {
                 if c != middle {
                     continue;
                 }
@@ -109,7 +109,7 @@ impl Grid {
         let mut count = 0;
 
         for i in 0..self.inner.len() {
-            for (j, &c) in self.inner.get(i).unwrap().into_iter().enumerate() {
+            for (j, &c) in self.inner.get(i).unwrap().iter().enumerate() {
                 if c != first {
                     continue;
                 }

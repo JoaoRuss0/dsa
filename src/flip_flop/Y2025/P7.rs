@@ -49,8 +49,7 @@ impl Point {
     fn move_in_all_directions(&self) -> Vec<Self> {
         Direction::ALL
             .iter()
-            .map(|&d| self.move_in_direction(d))
-            .filter_map(|p| p)
+            .filter_map(|&d| self.move_in_direction(d))
             .collect()
     }
 
@@ -139,9 +138,9 @@ impl Grid {
             }
 
             fn pop(&mut self) -> Option<(Path, u16)> {
-                match self.queue.pop_front() {
-                    Some(popped) => Some((popped, self.queued.remove(&popped).unwrap())),
-                    None => return None,
+                {
+                    let popped = self.queue.pop_front()?;
+                    Some((popped, self.queued.remove(&popped).unwrap()))
                 }
             }
 
@@ -232,8 +231,7 @@ impl Point3D {
     fn move_in_all_directions(&self) -> Vec<Self> {
         Direction3D::ALL
             .iter()
-            .map(|&d| self.move_in_direction(d))
-            .filter_map(|p| p)
+            .filter_map(|&d| self.move_in_direction(d))
             .collect()
     }
 

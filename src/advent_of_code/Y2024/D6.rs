@@ -9,7 +9,7 @@ pub fn run() {
 
     let (mut grid, start) = parse(input);
     let start = Pose::new(start, Direction::North);
-    let (poses, _) = walk(start, &mut grid);
+    let (poses, _) = walk(start, &grid);
 
     println!(
         "  │  ├─ Part 1: {}",

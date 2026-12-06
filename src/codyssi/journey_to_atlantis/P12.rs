@@ -192,18 +192,16 @@ impl Instruction {
         let operation = split[0];
         let params = split[1..].to_vec();
 
-        let amount;
-        let direction;
-        match operation {
+        
+        
+        let (amount, direction) = match operation {
             "SHIFT" => {
-                amount = params[3].parse::<i64>().unwrap();
-                direction = Direction::of(params[0..].to_vec());
+                (params[3].parse::<i64>().unwrap(), Direction::of(params[0..].to_vec()))
             }
             _ => {
-                amount = params[0].parse::<i64>().unwrap();
-                direction = Direction::of(params[1..].to_vec());
+                (params[0].parse::<i64>().unwrap(), Direction::of(params[1..].to_vec()))
             }
-        }
+        };
 
         match operation {
             "ADD" => Instruction {

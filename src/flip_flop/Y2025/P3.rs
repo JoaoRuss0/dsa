@@ -82,17 +82,17 @@ struct RGB {
 
 impl RGB {
     fn new(r: &str, g: &str, b: &str) -> Self {
-        let category: Category;
+        
 
-        if r == g || r == b || g == b {
-            category = Category::SPECIAL
+        let category: Category = if r == g || r == b || g == b {
+            Category::SPECIAL
         } else if r > g && r > b {
-            category = Category::RED
+            Category::RED
         } else if g > r && g > b {
-            category = Category::GREEN
+            Category::GREEN
         } else {
-            category = Category::BLUE
-        }
+            Category::BLUE
+        };
 
         Self {
             r: r.parse::<u16>().unwrap(),

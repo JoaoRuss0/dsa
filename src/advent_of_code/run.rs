@@ -1,4 +1,4 @@
-use crate::advent_of_code::{Y2022, Y2026};
+use crate::advent_of_code::Y2026;
 
 pub fn execute() {
     // println!("Year 2015");

@@ -25,7 +25,7 @@ struct CrateStacks {
 impl CrateStacks {
     fn move_single(&mut self, to_apply: &Move) {
         for _ in 0..to_apply.quantity {
-            if self.stacks[to_apply.from].len() == 0 {return;}
+            if self.stacks[to_apply.from].is_empty() {return;}
             let value = self.stacks[to_apply.from].pop().unwrap();
             self.stacks[to_apply.to].push(value);
         }

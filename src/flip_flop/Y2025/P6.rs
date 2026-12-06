@@ -117,8 +117,8 @@ struct Point {
 
 impl Point {
     fn add(&mut self, vector: &Vector, scalar: i64) {
-        self.x = self.x + (vector.x * scalar);
-        self.y = self.y + (vector.y * scalar);
+        self.x += vector.x * scalar;
+        self.y += vector.y * scalar;
     }
 }
 

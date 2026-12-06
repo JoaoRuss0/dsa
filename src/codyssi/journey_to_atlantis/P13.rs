@@ -31,7 +31,7 @@ pub fn run() {
     );
 
     let mut priciest_cycle = 0;
-    for (key, _) in nodes.iter() {
+    for key in nodes.keys() {
         let ends_in_start = nodes
             .iter()
             .filter(|n| n.1.contains_key(key))

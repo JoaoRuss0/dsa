@@ -106,7 +106,7 @@ fn dfs_visit(
                 stack.push(((curr.clone(), visited), true));
                 if let Some(next) = graph.get(&curr) {
                     next.iter().for_each(|c| {
-                        let key = (c.clone(), visited | get_bit(&c.as_str()));
+                        let key = (c.clone(), visited | get_bit(c.as_str()));
                         if !cache.contains_key(&key) {
                             stack.push((key, false));
                         }
@@ -119,7 +119,7 @@ fn dfs_visit(
                     .map(|next| {
                         next.iter()
                             .map(|c| {
-                                let key = (c.clone(), visited | get_bit(&c.as_str()));
+                                let key = (c.clone(), visited | get_bit(c.as_str()));
                                 cache.get(&key).copied().unwrap_or(0)
                             })
                             .sum::<u64>()

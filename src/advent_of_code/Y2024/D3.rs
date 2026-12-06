@@ -24,7 +24,7 @@ fn parse(input: &str) -> Vec<(u32, u32)> {
     let regex = Regex::new(r"mul\((\d+),(\d+)\)").unwrap();
 
     regex
-        .captures_iter(&input)
+        .captures_iter(input)
         .map(|c| (c[1].parse::<u32>().unwrap(), c[2].parse::<u32>().unwrap()))
         .collect()
 }
@@ -35,7 +35,7 @@ fn parse_enabled(input: &str) -> Vec<(u32, u32)> {
     let mut instructions = Vec::new();
     let mut enabled = true;
 
-    for captured in regex.captures_iter(&input) {
+    for captured in regex.captures_iter(input) {
         match captured[0].to_string().as_str() {
             "don't()" => {
                 enabled = false;

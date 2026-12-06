@@ -74,12 +74,12 @@ impl Machine {
                 continue;
             }
 
-            current.apply(&button);
+            current.apply(button);
             used[i] = true;
 
             self.tap_buttons(current, used, taps + 1, best);
 
-            current.apply(&button);
+            current.apply(button);
             used[i] = false;
         }
     }

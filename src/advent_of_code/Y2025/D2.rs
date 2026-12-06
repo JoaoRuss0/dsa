@@ -5,8 +5,7 @@ pub fn run() {
     let input = std::fs::read_to_string(path).unwrap();
 
     let ranges = input
-        .lines()
-        .nth(0)
+        .lines().next()
         .unwrap()
         .split(",")
         .map(Range::from)
@@ -14,8 +13,7 @@ pub fn run() {
 
     let invalid = ranges
         .iter()
-        .map(Range::compute_invalid)
-        .flatten()
+        .flat_map(Range::compute_invalid)
         .collect::<Vec<InvalidInRange>>();
 
     println!(
@@ -57,7 +55,7 @@ impl Range {
             let digit_count = (n.checked_ilog10().unwrap_or(0) + 1) as usize;
 
             'chunking: for c in 2..=digit_count {
-                if digit_count % c != 0 {
+                if !digit_count.is_multiple_of(c) {
                     continue;
                 }
 
@@ -74,10 +72,7 @@ impl Range {
                     }
 
                     match first_chunk {
-                        Some(first_chunk) => match chunk != first_chunk {
-                            true => continue 'chunking,
-                            false => (),
-                        },
+                        Some(first_chunk) => if chunk != first_chunk { continue 'chunking },
                         None => first_chunk = Some(chunk),
                     }
                 }

@@ -22,7 +22,7 @@ pub fn run() {
     println!("  │  ├─ Part 2: {}", steps);
 
     let origin = Point { x: 0, y: 0 };
-    trash.sort_by(|a, b| origin.step_manhattan(a).cmp(&origin.step_manhattan(b)));
+    trash.sort_by_key(|a| origin.step_manhattan(a));
     steps = walk(&trash, |x, y| x.step_diagonally(y));
     println!("  │  └─ Part 3: {}", steps);
 }

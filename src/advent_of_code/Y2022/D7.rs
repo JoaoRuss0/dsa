@@ -66,7 +66,7 @@ pub fn run() {
 fn calculate_directory_size(from: &str, directories: &HashMap<String, Directory>, sizes: &mut HashMap<String, usize>) -> usize {
     let directory = directories.get(from).unwrap();
     let size = directory.files_size + directory.child_directories.iter()
-        .map(|child| calculate_directory_size(child, &directories, sizes))
+        .map(|child| calculate_directory_size(child, directories, sizes))
         .sum::<usize>();
     sizes.insert(from.to_string(), size);
     size

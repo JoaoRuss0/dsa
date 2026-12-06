@@ -68,8 +68,8 @@ pub fn run() {
                 false
             };
 
-        check_if_edges_cut_rectangle(y_min, y_max, &edges_at_an_y, x_min, x_max)
-            || check_if_edges_cut_rectangle(x_min, x_max, &edges_at_an_x, y_min, y_max)
+        check_if_edges_cut_rectangle(y_min, y_max, edges_at_an_y, x_min, x_max)
+            || check_if_edges_cut_rectangle(x_min, x_max, edges_at_an_x, y_min, y_max)
     };
 
     let point_is_inside_polygon =
