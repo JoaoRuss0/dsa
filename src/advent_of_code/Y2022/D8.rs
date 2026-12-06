@@ -15,7 +15,7 @@ pub fn run() {
     //println!("  │  └─ Part 2: {}", );
 }
 
-fn sweep(forest: &Vec<Vec<i32>>) -> usize {
+fn sweep(forest: &[Vec<i32>]) -> usize {
 
     let height = forest.len();
     let width = forest[0].len();

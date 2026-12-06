@@ -67,7 +67,7 @@ fn dfs(start: &str, end: &str, graph: &HashMap<String, Vec<String>>) -> u64 {
         }
     }
 
-    *cache.get(&start.to_string()).unwrap()
+    *cache.get(start).unwrap()
 }
 
 fn dfs_visit(

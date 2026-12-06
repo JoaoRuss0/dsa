@@ -17,12 +17,8 @@ pub fn run() {
         .for_each(|row| grid.push(row));
 
     let mut safest = i64::MAX;
-    for i in 0..grid.len() {
-        let mut current = 0;
-        for j in 0..grid[0].len() {
-            current += grid[i][j];
-        }
-        safest = safest.min(current);
+    for row in grid.iter() {
+        safest = safest.min(row.iter().sum());
     }
 
     for i in 0..grid[0].len() {

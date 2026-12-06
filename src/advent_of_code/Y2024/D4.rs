@@ -84,12 +84,10 @@ impl Grid {
                 let mut matches = 0;
 
                 for diagonal in Direction::diagonals() {
-                    if self.search_pos_in_direction(i, j, diagonal.0, second_half)
-                        && self.search_pos_in_direction(i, j, diagonal.1, &first_half)
-                    {
-                        matches += 1;
-                    } else if self.search_pos_in_direction(i, j, diagonal.0, &first_half)
-                        && self.search_pos_in_direction(i, j, diagonal.1, second_half)
+                    if (self.search_pos_in_direction(i, j, diagonal.0, second_half)
+                        && self.search_pos_in_direction(i, j, diagonal.1, &first_half))
+                        || (self.search_pos_in_direction(i, j, diagonal.0, &first_half)
+                            && self.search_pos_in_direction(i, j, diagonal.1, second_half))
                     {
                         matches += 1;
                     }

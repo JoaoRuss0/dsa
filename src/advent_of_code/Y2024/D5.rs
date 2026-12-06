@@ -45,7 +45,7 @@ fn middles(updates: Vec<Vec<usize>>) -> usize {
     updates.iter().map(|u| u[u.len() / 2]).sum::<usize>()
 }
 
-fn correctly_ordered(update: &Vec<usize>, rules: &HashMap<usize, HashSet<usize>>) -> bool {
+fn correctly_ordered(update: &[usize], rules: &HashMap<usize, HashSet<usize>>) -> bool {
     for i in 0..update.len() - 1 {
         for j in i..update.len() {
             if let Some(after_next) = rules.get(&update[j]) {

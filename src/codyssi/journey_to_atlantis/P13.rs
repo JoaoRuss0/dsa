@@ -1,3 +1,4 @@
+use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap, HashSet};
 
 pub fn run() {
@@ -17,14 +18,14 @@ pub fn run() {
     });
 
     let mut costs = get_paths_for_key("STT".to_string(), &nodes, Some(1));
-    costs.sort_by(|prev, next| next.1.cmp(&prev.1));
+    costs.sort_by_key(|cost| Reverse(cost.1));
     println!(
         "  │  ├─ Part 1: {}",
         costs.iter().take(3).map(|p| p.1).product::<u32>()
     );
 
     let mut path_costs = get_paths_for_key("STT".to_string(), &nodes, None);
-    path_costs.sort_by(|prev, next| next.1.cmp(&prev.1));
+    path_costs.sort_by_key(|cost| Reverse(cost.1));
     println!(
         "  │  ├─ Part 2: {}",
         path_costs.iter().take(3).map(|p| p.1).product::<u32>()

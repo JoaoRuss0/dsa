@@ -5,13 +5,13 @@ pub fn run() {
     println!("  ├─ Day 6 - Tuning Trouble");
 
     let path = "input/advent_of_code/Y2022/D6.txt";
-    let input = std::fs::read_to_string(path).unwrap().chars().collect();
+    let input = std::fs::read_to_string(path).unwrap().chars().collect::<Vec<char>>();
 
     println!("  │  ├─ Part 1: {:?}", find_marker(&input, 4));
     println!("  │  └─ Part 2: {:?}", find_marker(&input, 14));
 }
 
-fn find_marker(input: &Vec<char>, sequence_size: usize) -> Option<usize> {
+fn find_marker(input: &[char], sequence_size: usize) -> Option<usize> {
 
     let mut seen = HashMap::new();
 

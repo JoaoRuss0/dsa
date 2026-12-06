@@ -1,3 +1,4 @@
+use std::cmp::Reverse;
 use std::collections::HashMap;
 
 pub fn run() {
@@ -123,7 +124,7 @@ fn rank_device_plans(devices: &HashMap<String, Vec<char>>, track: &[char], laps:
         .iter()
         .map(|(id, plan)| (id.clone(), run_laps(track, plan, laps, usize::MAX)))
         .collect::<Vec<(String, usize)>>();
-    ranking.sort_by(|p, n| n.1.cmp(&p.1));
+    ranking.sort_by_key(|(_, laps)| Reverse(*laps));
     ranking.iter().map(|(id, _)| id.clone()).collect::<String>()
 }
 

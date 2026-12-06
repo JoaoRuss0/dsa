@@ -103,11 +103,7 @@ pub fn run() {
                     circuits.get_mut(&circuit_index).unwrap().push(b1);
                 }
                 (None, None) => {
-                    let mut circuit_boxes = Vec::new();
-                    circuit_boxes.push(b1);
-                    circuit_boxes.push(b2);
-
-                    circuits.insert(index, circuit_boxes);
+                    circuits.insert(index, vec![b1, b2]);
 
                     boxes_to_circuit.insert(b1, index);
                     boxes_to_circuit.insert(b2, index);

@@ -8,11 +8,11 @@ pub fn run() {
     let path = "input/flip_flop/Y2025/P3.txt";
     let input = std::fs::read_to_string(path).unwrap();
 
-    let bushes: Vec<RGB> = input
+    let bushes: Vec<Rgb> = input
         .lines()
         .map(|l| {
             let split = l.split(",").collect::<Vec<&str>>();
-            RGB::new(split[0], split[1], split[2])
+            Rgb::new(split[0], split[1], split[2])
         })
         .collect();
 
@@ -34,7 +34,7 @@ pub fn run() {
         "  │  ├─ Part 2: {}",
         bushes
             .iter()
-            .filter(|b| b.category == Category::GREEN)
+            .filter(|b| b.category == Category::Green)
             .count()
     );
 
@@ -49,19 +49,19 @@ pub fn run() {
 
 #[derive(Debug, Eq)]
 enum Category {
-    RED,
-    GREEN,
-    BLUE,
-    SPECIAL,
+    Red,
+    Green,
+    Blue,
+    Special,
 }
 
 impl Category {
     fn pointers(&self) -> u8 {
         match self {
-            Category::RED => 5,
-            Category::GREEN => 2,
-            Category::BLUE => 4,
-            Category::SPECIAL => 10,
+            Category::Red => 5,
+            Category::Green => 2,
+            Category::Blue => 4,
+            Category::Special => 10,
         }
     }
 }
@@ -73,25 +73,25 @@ impl PartialEq<Self> for Category {
 }
 
 #[derive(Eq, Debug)]
-struct RGB {
+struct Rgb {
     r: u16,
     g: u16,
     b: u16,
     category: Category,
 }
 
-impl RGB {
+impl Rgb {
     fn new(r: &str, g: &str, b: &str) -> Self {
         
 
         let category: Category = if r == g || r == b || g == b {
-            Category::SPECIAL
+            Category::Special
         } else if r > g && r > b {
-            Category::RED
+            Category::Red
         } else if g > r && g > b {
-            Category::GREEN
+            Category::Green
         } else {
-            Category::BLUE
+            Category::Blue
         };
 
         Self {
@@ -103,13 +103,13 @@ impl RGB {
     }
 }
 
-impl PartialEq for RGB {
+impl PartialEq for Rgb {
     fn eq(&self, other: &Self) -> bool {
         self.r == other.r && self.g == other.g && self.b == other.b
     }
 }
 
-impl Hash for RGB {
+impl Hash for Rgb {
     fn hash<H: Hasher>(&self, state: &mut H) {
         self.r.hash(state);
         self.g.hash(state);
@@ -117,7 +117,7 @@ impl Hash for RGB {
     }
 }
 
-impl Display for RGB {
+impl Display for Rgb {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{},{},{}", self.r, self.g, self.b)
     }

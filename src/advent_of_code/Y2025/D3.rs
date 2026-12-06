@@ -29,13 +29,10 @@ pub fn run() {
     );
 }
 
-fn calculate_max_joltage(bank: &Vec<u8>, quantity: usize) -> usize {
+fn calculate_max_joltage(bank: &[u8], quantity: usize) -> usize {
     let battery_count = bank.len();
 
-    let mut selected = vec![0; quantity];
-    for i in 0..quantity {
-        selected[i] = i;
-    }
+    let mut selected = (0..quantity).collect::<Vec<usize>>();
 
     for i in 1..=(bank.len() - quantity) {
         for (j, &battery) in selected.iter().enumerate() {

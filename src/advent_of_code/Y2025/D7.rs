@@ -12,9 +12,9 @@ pub fn run() {
         .collect::<Vec<Vec<char>>>();
 
     let mut start = Point { x: 0, y: 0 };
-    'outer: for i in 0..manifold.len() {
-        for j in 0..manifold[i].len() {
-            if manifold[i][j] == 'S' {
+    'outer: for (i, row) in manifold.iter().enumerate() {
+        for (j, &cell) in row.iter().enumerate() {
+            if cell == 'S' {
                 start = Point {
                     x: j as i32,
                     y: i as i32,

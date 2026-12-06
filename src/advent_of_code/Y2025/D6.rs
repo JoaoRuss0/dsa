@@ -48,14 +48,12 @@ impl Problem {
     }
 }
 
-fn parse_problem(input: &String) -> Vec<Problem> {
+fn parse_problem(input: &str) -> Vec<Problem> {
     let lines = input.lines().collect::<Vec<&str>>();
     let mut problem_numbers = Vec::new();
 
     for n in lines[0].split_whitespace() {
-        let mut numbers = Vec::new();
-        numbers.push(n.parse::<usize>().unwrap());
-        problem_numbers.push(numbers);
+        problem_numbers.push(vec![n.parse::<usize>().unwrap()]);
     }
 
     for line in lines[1..lines.len() - 1].iter() {
@@ -75,7 +73,7 @@ fn parse_problem(input: &String) -> Vec<Problem> {
     problems
 }
 
-fn parse_problem_right_to_left(input: &String) -> Vec<Problem> {
+fn parse_problem_right_to_left(input: &str) -> Vec<Problem> {
     let lines = input.lines().collect::<Vec<&str>>();
     let chars = lines
         .iter()
@@ -88,12 +86,12 @@ fn parse_problem_right_to_left(input: &String) -> Vec<Problem> {
 
     for col in (0..last_row).rev() {
         let mut digits = Vec::new();
-        for row in 0..chars.len() - 1 {
-            if chars[row].len() <= col {
+        for row in &chars[..chars.len() - 1] {
+            if row.len() <= col {
                 continue;
             }
 
-            let char = chars[row][col];
+            let char = row[col];
             if char == ' ' {
                 continue;
             }

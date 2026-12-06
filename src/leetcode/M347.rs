@@ -1,3 +1,4 @@
+use std::cmp::Reverse;
 use std::collections::HashMap;
 
 struct Solution;
@@ -10,7 +11,7 @@ impl Solution {
             .for_each(|&n| *frequency.entry(n).or_default() += 1);
 
         let mut sorted: Vec<_> = frequency.into_iter().collect();
-        sorted.sort_by(|e1, e2| e2.1.cmp(&e1.1));
+        sorted.sort_by_key(|&(_, count)| Reverse(count));
         sorted
             .into_iter()
             .take(k as usize)

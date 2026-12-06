@@ -83,7 +83,7 @@ impl Pose {
     }
 }
 
-fn loops(poses: BTreeSet<Pose>, grid: &mut Vec<Vec<char>>) -> usize {
+fn loops(poses: BTreeSet<Pose>, grid: &mut [Vec<char>]) -> usize {
     let mut loops = 0;
 
     for p in poses {
@@ -110,7 +110,7 @@ fn loops(poses: BTreeSet<Pose>, grid: &mut Vec<Vec<char>>) -> usize {
     loops
 }
 
-fn walk(p: Pose, grid: &Vec<Vec<char>>) -> (BTreeSet<Pose>, bool) {
+fn walk(p: Pose, grid: &[Vec<char>]) -> (BTreeSet<Pose>, bool) {
     let mut poses = BTreeSet::new();
     let mut looped = false;
 
