@@ -1,2 +1,2 @@
-mod D1;
+mod days;
 pub mod year;

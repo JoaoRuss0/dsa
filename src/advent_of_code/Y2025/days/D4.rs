@@ -1,5 +1,5 @@
 use crate::advent_of_code::day::Day;
-use crate::advent_of_code::Y2025::D4::Direction::*;
+use crate::advent_of_code::Y2025::days::D4::Direction::*;
 
 pub struct Day4;
 

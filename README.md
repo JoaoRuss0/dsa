@@ -9,40 +9,59 @@ This repository contains my solutions to some really interesting problems, pubis
 Jetbrains File Template:
 
 ```velocity
-#set($DAY_OF_PROBLEM = "")
-#set($NAME_OF_PROBLEM = "")
-
-#set($parent = "")
-#set($grandparent = "")
+#set($site = "")
+#set($group = "")
+#set($folder = "")
 #set($seg = "")
-
+##
 #foreach($seg in $DIR_PATH.split("/"))
-    #set($grandparent = $parent)
-    #set($parent = $seg)
+    #set($site = $group)
+    #set($group = $folder)
+    #set($folder = $seg)
+#end
+##
+#set($kind                  = $folder.replaceFirst('s$', ''))
+#set($Kind                  = $kind.substring(0, 1).toUpperCase().concat($kind.substring(1)))
+#set($NUMBER                = $TITLE.replaceFirst('.*Prologue.*', '1').replaceFirst('^[^0-9]*([0-9]+).*$', '$1'))
+#set($HEADER                = $TITLE.replaceAll('^[-= ]+|[-= ]+$', ''))
+#set($NAME_OF_PROBLEM       = $HEADER.replaceFirst('^.*?(: | - )', '').replaceFirst('!$', ''))
+#set($INPUT                 = "input/$site/$group/${Kind.substring(0, 1)}$NUMBER")
+use crate::${site}::${kind}::${Kind};
+
+pub struct ${Kind}${NUMBER};
+
+impl ${Kind} for ${Kind}${NUMBER} {
+    fn run(&self) {
+#if($site == "flip_flop")
+        println!("  │  ├─ ${HEADER}");
+#else
+        println!("  │  ├─ ${Kind} ${NUMBER} - ${NAME_OF_PROBLEM}");
 #end
 
-#set($colon                 = $TITLE.indexOf(":"))
-#set($dayAt                 = $TITLE.indexOf("Day ") + 4)
-#set($DAY_OF_PROBLEM        = $TITLE.substring($dayAt, $colon))
-#set($nameAt                = $colon + 2)
-#set($nameEnd               = $TITLE.lastIndexOf(" ---"))
-#set($NAME_OF_PROBLEM       = $TITLE.substring($nameAt, $nameEnd))
-
-use crate::advent_of_code::day::Day;
-
-pub struct Day${DAY_OF_PROBLEM};
-
-impl Day for Day${DAY_OF_PROBLEM} {
-    fn run(&self) {
-        println!("    ├─ Day ${DAY_OF_PROBLEM} - ${NAME_OF_PROBLEM}");
-
-        let path = "input/$grandparent/$parent/D${DAY_OF_PROBLEM}.txt";
+#if($site == "everybody_codes")
+        let path = "${INPUT}/P1.txt";
+#else
+        let path = "${INPUT}.txt";
+#end
         let input = std::fs::read_to_string(path).unwrap();
 
         println!("  │  │  ├─  Part 1: {}", );
+#if($site == "advent_of_code")
         //println!("  │  │  └─  Part 2: {}", );
+#else
+        //println!("  │  │  ├─  Part 2: {}", );
+        //println!("  │  │  └─  Part 3: {}", );
+#end
     }
 }
 ```
 
-Then add `mod Dn;` to the year's `mod.rs` and `&Dn::Dayn` to its `year.rs`.
+File name:
+
+```velocity
+${DIR_PATH.replaceFirst('^.*/(.)[^/]*$', '$1').toUpperCase()}${TITLE.replaceFirst('.*Prologue.*', '1').replaceFirst('^[^0-9]*([0-9]+).*$', '$1')}
+```
+
+Create the file in a group's `days`, `problems`, `quests` or `puzzles` folder and paste the title from the website. Codyssi titles have no number, so put it in front: `3 Codyssi - Compass Calibration!`.
+
+Then add `pub mod Dn;` to the folder's `mod.rs` and `&Dn::Dayn` to the group's `year.rs`, `challenge.rs` or `event.rs`.

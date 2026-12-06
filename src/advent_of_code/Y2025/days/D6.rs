@@ -1,5 +1,5 @@
 use crate::advent_of_code::day::Day;
-use crate::advent_of_code::Y2025::D6::Operation::{Add, Multiply};
+use crate::advent_of_code::Y2025::days::D6::Operation::{Add, Multiply};
 
 pub struct Day6;
 

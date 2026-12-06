@@ -1,5 +1,5 @@
 use crate::advent_of_code::day::Day;
-use crate::advent_of_code::Y2016::D1::Direction::*;
+use crate::advent_of_code::Y2016::days::D1::Direction::*;
 use std::collections::HashSet;
 
 pub struct Day1;

@@ -1,6 +1,6 @@
 use crate::flip_flop::puzzle::Puzzle;
-use crate::flip_flop::Y2025::P7::Direction::*;
-use crate::flip_flop::Y2025::P7::Direction3D::*;
+use crate::flip_flop::Y2025::puzzles::P7::Direction::*;
+use crate::flip_flop::Y2025::puzzles::P7::Direction3D::*;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::hash::{Hash, Hasher};
 

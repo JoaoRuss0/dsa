@@ -1,4 +1,4 @@
-use super::*;
+use super::quests::*;
 use crate::everybody_codes::event::Event;
 
 pub const EVENT: Event = Event::new(

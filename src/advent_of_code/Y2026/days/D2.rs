@@ -1,5 +1,5 @@
 use crate::advent_of_code::day::Day;
-use crate::advent_of_code::Y2026::D2::Pattern::{Blue, Green, Orange, Red, Violet, Yellow};
+use crate::advent_of_code::Y2026::days::D2::Pattern::{Blue, Green, Orange, Red, Violet, Yellow};
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 use std::convert::TryFrom;

@@ -1,4 +1,4 @@
-use crate::everybody_codes::echoes_of_enigmatus::Q2::Command::{Add, Swap};
+use crate::everybody_codes::echoes_of_enigmatus::quests::Q2::Command::{Add, Swap};
 use crate::everybody_codes::quest::Quest;
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};

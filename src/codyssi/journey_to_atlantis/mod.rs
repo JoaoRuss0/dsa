@@ -1,15 +1,2 @@
-mod P1;
-mod P10;
-mod P11;
-mod P12;
-mod P13;
-mod P14;
-mod P2;
-mod P3;
-mod P4;
-mod P5;
-mod P6;
-mod P7;
-mod P8;
-mod P9;
 pub mod challenge;
+mod problems;
