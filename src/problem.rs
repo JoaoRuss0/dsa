@@ -1,3 +1,1 @@
-pub trait Problem {
-    fn execute(&self);
-}
+pub type Problem = fn();

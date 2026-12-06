@@ -1,14 +1,37 @@
-pub mod P1;
-pub mod P10;
-pub mod P11;
-pub mod P12;
-pub mod P13;
-pub mod P14;
-pub mod P2;
-pub mod P3;
-pub mod P4;
-pub mod P5;
-pub mod P6;
-pub mod P7;
-pub mod P8;
-pub mod P9;
+mod P1;
+mod P10;
+mod P11;
+mod P12;
+mod P13;
+mod P14;
+mod P2;
+mod P3;
+mod P4;
+mod P5;
+mod P6;
+mod P7;
+mod P8;
+mod P9;
+
+use crate::codyssi::challenge::Challenge;
+
+pub const CHALLENGE: Challenge = Challenge::new(
+    "Journey to Atlantis",
+    &[
+        P1::run,
+        P2::run,
+        P3::run,
+        P4::run,
+        P5::run,
+        P6::run,
+        P7::run,
+        P8::run,
+        P9::run,
+        P10::run,
+        P10::run,
+        P11::run,
+        P12::run,
+        P13::run,
+        P14::run,
+    ],
+);

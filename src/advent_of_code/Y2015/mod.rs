@@ -1,5 +1,9 @@
-pub mod D1;
-pub mod D2;
-pub mod D3;
-pub mod D4;
-pub mod D5;
+mod D1;
+mod D2;
+mod D3;
+mod D4;
+mod D5;
+
+use crate::advent_of_code::year::Year;
+
+pub const YEAR: Year = Year::new(2015, &[D1::run, D2::run, D3::run, D4::run, D5::run]);

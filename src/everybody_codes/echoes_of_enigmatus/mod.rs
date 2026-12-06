@@ -1,2 +1,6 @@
-pub mod Q1;
-pub mod Q2;
+mod Q1;
+mod Q2;
+
+use crate::everybody_codes::event::Event;
+
+pub const EVENT: Event = Event::new("Echoes of Enigmatus", &[Q1::run, Q2::run]);
