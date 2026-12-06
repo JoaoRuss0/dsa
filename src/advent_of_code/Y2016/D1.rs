@@ -1,39 +1,44 @@
+use crate::advent_of_code::day::Day;
 use crate::advent_of_code::Y2016::D1::Direction::*;
 use std::collections::HashSet;
 
-pub fn run() {
-    println!("  ├─ Day 1 - No Time for a Taxicab");
+pub struct Day1;
 
-    let path = "input/advent_of_code/Y2016/D1.txt";
-    let input = std::fs::read_to_string(path).unwrap();
-    let instructions = get_instructions(&input);
+impl Day for Day1 {
+    fn run(&self) {
+        println!("  ├─ Day 1 - No Time for a Taxicab");
 
-    let mut p = Pose {
-        pos: Position::new(),
-        dir: Up,
-    };
+        let path = "input/advent_of_code/Y2016/D1.txt";
+        let input = std::fs::read_to_string(path).unwrap();
+        let instructions = get_instructions(&input);
 
-    let mut twice: Option<Position> = None;
-    let mut seen = HashSet::new();
-    seen.insert(p.pos);
+        let mut p = Pose {
+            pos: Position::new(),
+            dir: Up,
+        };
 
-    for i in instructions {
-        let positions = p.apply(i);
-        positions.into_iter().for_each(|p| {
-            if twice.is_none() {
-                match seen.get(&p) {
-                    None => {
-                        seen.insert(p);
+        let mut twice: Option<Position> = None;
+        let mut seen = HashSet::new();
+        seen.insert(p.pos);
+
+        for i in instructions {
+            let positions = p.apply(i);
+            positions.into_iter().for_each(|p| {
+                if twice.is_none() {
+                    match seen.get(&p) {
+                        None => {
+                            seen.insert(p);
+                        }
+                        Some(_) => twice = Some(p),
                     }
-                    Some(_) => twice = Some(p),
                 }
-            }
-        });
-    }
+            });
+        }
 
-    println!("  │  ├─ Part 1: {}", p.pos.x.abs() + p.pos.y.abs());
-    let unwrapped = twice.unwrap();
-    println!("  │  └─ Part 2: {}", unwrapped.x.abs() + unwrapped.y.abs());
+        println!("  │  ├─ Part 1: {}", p.pos.x.abs() + p.pos.y.abs());
+        let unwrapped = twice.unwrap();
+        println!("  │  └─ Part 2: {}", unwrapped.x.abs() + unwrapped.y.abs());
+    }
 }
 
 #[derive(Copy, Clone)]

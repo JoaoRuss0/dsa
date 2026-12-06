@@ -1,38 +1,43 @@
 use crate::everybody_codes::echoes_of_enigmatus::Q2::Command::{Add, Swap};
+use crate::everybody_codes::quest::Quest;
 use std::cell::RefCell;
 use std::collections::{HashMap, VecDeque};
 use std::rc::Rc;
 
-pub fn run() {
-    println!("  ├─ Quest 2 - Tangles Trees");
+pub struct Quest2;
 
-    let mut path = "input/everybody_codes/echoes_of_enigmatus/Q2/P1.txt";
-    let mut input = std::fs::read_to_string(path).unwrap();
+impl Quest for Quest2 {
+    fn run(&self) {
+        println!("  ├─ Quest 2 - Tangles Trees");
 
-    let mut commands = input.lines().map(Command::parse).collect::<Vec<Command>>();
-    let (left, right) = apply_commands(&commands);
+        let mut path = "input/everybody_codes/echoes_of_enigmatus/Q2/P1.txt";
+        let mut input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  ├─ Part 1: {}{}",
-        left.borrow().largest_level(),
-        right.borrow().largest_level()
-    );
+        let mut commands = input.lines().map(Command::parse).collect::<Vec<Command>>();
+        let (left, right) = apply_commands(&commands);
 
-    path = "input/everybody_codes/echoes_of_enigmatus/Q2/P2.txt";
-    input = std::fs::read_to_string(path).unwrap();
+        println!(
+            "  │  ├─ Part 1: {}{}",
+            left.borrow().largest_level(),
+            right.borrow().largest_level()
+        );
 
-    commands = input.lines().map(Command::parse).collect::<Vec<Command>>();
-    let (left, right) = apply_commands(&commands);
+        path = "input/everybody_codes/echoes_of_enigmatus/Q2/P2.txt";
+        input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  ├─ Part 2: {}{}",
-        left.borrow().largest_level(),
-        right.borrow().largest_level()
-    );
+        commands = input.lines().map(Command::parse).collect::<Vec<Command>>();
+        let (left, right) = apply_commands(&commands);
 
-    //path = "input/everybody_codes/echoes_of_enigmatus/Q2/P3.txt";
-    //input = std::fs::read_to_string(path).unwrap();
-    //println!("  │  └─ Part 3: {}", );
+        println!(
+            "  │  ├─ Part 2: {}{}",
+            left.borrow().largest_level(),
+            right.borrow().largest_level()
+        );
+
+        //path = "input/everybody_codes/echoes_of_enigmatus/Q2/P3.txt";
+        //input = std::fs::read_to_string(path).unwrap();
+        //println!("  │  └─ Part 3: {}", );
+    }
 }
 
 fn apply_commands(commands: &[Command]) -> (Rc<RefCell<TreeNode>>, Rc<RefCell<TreeNode>>) {

@@ -1,50 +1,55 @@
+use crate::flip_flop::puzzle::Puzzle;
 use std::collections::HashMap;
 use std::fmt::Display;
 use std::hash::{Hash, Hasher};
 
-pub fn run() {
-    println!("  ├─ Puzzle 3: Bush Salesman");
+pub struct Puzzle3;
 
-    let path = "input/flip_flop/Y2025/P3.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Puzzle for Puzzle3 {
+    fn run(&self) {
+        println!("  ├─ Puzzle 3: Bush Salesman");
 
-    let bushes: Vec<Rgb> = input
-        .lines()
-        .map(|l| {
-            let split = l.split(",").collect::<Vec<&str>>();
-            Rgb::new(split[0], split[1], split[2])
-        })
-        .collect();
+        let path = "input/flip_flop/Y2025/P3.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    let mut counts = HashMap::new();
-    bushes.iter().for_each(|b| {
-        *counts.entry(b).or_insert(0) += 1;
-    });
+        let bushes: Vec<Rgb> = input
+            .lines()
+            .map(|l| {
+                let split = l.split(",").collect::<Vec<&str>>();
+                Rgb::new(split[0], split[1], split[2])
+            })
+            .collect();
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        counts
-            .into_iter()
-            .max_by_key(|(_, count)| *count)
-            .unwrap()
-            .0
-    );
+        let mut counts = HashMap::new();
+        bushes.iter().for_each(|b| {
+            *counts.entry(b).or_insert(0) += 1;
+        });
 
-    println!(
-        "  │  ├─ Part 2: {}",
-        bushes
-            .iter()
-            .filter(|b| b.category == Category::Green)
-            .count()
-    );
+        println!(
+            "  │  ├─ Part 1: {}",
+            counts
+                .into_iter()
+                .max_by_key(|(_, count)| *count)
+                .unwrap()
+                .0
+        );
 
-    println!(
-        "  │  └─ Part 3: {}",
-        bushes
-            .iter()
-            .map(|b| b.category.pointers() as u64)
-            .sum::<u64>()
-    );
+        println!(
+            "  │  ├─ Part 2: {}",
+            bushes
+                .iter()
+                .filter(|b| b.category == Category::Green)
+                .count()
+        );
+
+        println!(
+            "  │  └─ Part 3: {}",
+            bushes
+                .iter()
+                .map(|b| b.category.pointers() as u64)
+                .sum::<u64>()
+        );
+    }
 }
 
 #[derive(Debug, Eq)]

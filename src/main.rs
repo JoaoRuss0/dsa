@@ -6,7 +6,6 @@ mod codyssi;
 mod everybody_codes;
 mod flip_flop;
 mod leetcode;
-mod problem;
 mod website;
 
 use crate::advent_of_code::run::AdventOfCode;

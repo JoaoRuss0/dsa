@@ -1,20 +1,25 @@
+use crate::flip_flop::puzzle::Puzzle;
 use std::collections::{HashMap, HashSet};
 
-pub fn run() {
-    println!("  ├─ Puzzle 5: Strange Tunnels");
+pub struct Puzzle5;
 
-    let path = "input/flip_flop/Y2025/P5.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Puzzle for Puzzle5 {
+    fn run(&self) {
+        println!("  ├─ Puzzle 5: Strange Tunnels");
 
-    let sequence = input.chars().collect::<Vec<char>>();
-    let mut tunnels: HashMap<char, Tunnel> = HashMap::new();
-    build_network(&mut tunnels, &sequence);
+        let path = "input/flip_flop/Y2025/P5.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    let (steps, steps_powered, unvisited) = walk(&sequence, &tunnels);
+        let sequence = input.chars().collect::<Vec<char>>();
+        let mut tunnels: HashMap<char, Tunnel> = HashMap::new();
+        build_network(&mut tunnels, &sequence);
 
-    println!("  │  ├─ Part 1: {}", steps);
-    println!("  │  ├─ Part 2: {}", unvisited.iter().collect::<String>());
-    println!("  │  └─ Part 3: {}", steps_powered);
+        let (steps, steps_powered, unvisited) = walk(&sequence, &tunnels);
+
+        println!("  │  ├─ Part 1: {}", steps);
+        println!("  │  ├─ Part 2: {}", unvisited.iter().collect::<String>());
+        println!("  │  └─ Part 3: {}", steps_powered);
+    }
 }
 
 struct Tunnel {

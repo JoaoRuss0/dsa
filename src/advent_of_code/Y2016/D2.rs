@@ -1,26 +1,32 @@
-pub fn run() {
-    println!("  ├─ Day 2 - Bathroom Security");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2016/D2.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day2;
 
-    let instructions = input
-        .lines()
-        .map(|l| {
-            l.chars()
-                .map(Direction::from_char)
-                .collect::<Vec<Direction>>()
-        })
-        .collect::<Vec<Vec<Direction>>>();
+impl Day for Day2 {
+    fn run(&self) {
+        println!("  ├─ Day 2 - Bathroom Security");
 
-    let mut p = Pad::new();
-    let values = instructions
-        .into_iter()
-        .map(|i| p.apply(i))
-        .collect::<Vec<usize>>();
+        let path = "input/advent_of_code/Y2016/D2.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    println!("  │  ├─ Part 1: {values:?}");
-    //println!("  │  └─ Part 2: {}", );
+        let instructions = input
+            .lines()
+            .map(|l| {
+                l.chars()
+                    .map(Direction::from_char)
+                    .collect::<Vec<Direction>>()
+            })
+            .collect::<Vec<Vec<Direction>>>();
+
+        let mut p = Pad::new();
+        let values = instructions
+            .into_iter()
+            .map(|i| p.apply(i))
+            .collect::<Vec<usize>>();
+
+        println!("  │  ├─ Part 1: {values:?}");
+        //println!("  │  └─ Part 2: {}", );
+    }
 }
 
 struct Pad {

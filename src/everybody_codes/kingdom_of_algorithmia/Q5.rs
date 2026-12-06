@@ -1,25 +1,30 @@
+use crate::everybody_codes::quest::Quest;
 use std::collections::{HashMap, HashSet};
 
-pub fn run() {
-    println!("  ├─ Quest 5 - Pseudo-Random Clap Dance");
+pub struct Quest5;
 
-    let mut path = "input/everybody_codes/kingdom_of_algorithmia/Q5/P1.txt";
-    let mut input = std::fs::read_to_string(path).unwrap();
-    println!(
-        "  │  ├─ Part 1: {}",
-        part1(&mut get_dance_floor(&input), 10)
-    );
+impl Quest for Quest5 {
+    fn run(&self) {
+        println!("  ├─ Quest 5 - Pseudo-Random Clap Dance");
 
-    path = "input/everybody_codes/kingdom_of_algorithmia/Q5/P2.txt";
-    input = std::fs::read_to_string(path).unwrap();
-    println!(
-        "  │  ├─ Part 2: {}",
-        part2(&mut get_dance_floor(&input), 2024)
-    );
+        let mut path = "input/everybody_codes/kingdom_of_algorithmia/Q5/P1.txt";
+        let mut input = std::fs::read_to_string(path).unwrap();
+        println!(
+            "  │  ├─ Part 1: {}",
+            part1(&mut get_dance_floor(&input), 10)
+        );
 
-    path = "input/everybody_codes/kingdom_of_algorithmia/Q5/P3.txt";
-    input = std::fs::read_to_string(path).unwrap();
-    println!("  │  └─ Part 3: {}", part3(&mut get_dance_floor(&input)));
+        path = "input/everybody_codes/kingdom_of_algorithmia/Q5/P2.txt";
+        input = std::fs::read_to_string(path).unwrap();
+        println!(
+            "  │  ├─ Part 2: {}",
+            part2(&mut get_dance_floor(&input), 2024)
+        );
+
+        path = "input/everybody_codes/kingdom_of_algorithmia/Q5/P3.txt";
+        input = std::fs::read_to_string(path).unwrap();
+        println!("  │  └─ Part 3: {}", part3(&mut get_dance_floor(&input)));
+    }
 }
 
 fn get_dance_floor(input: &str) -> Vec<Vec<u32>> {

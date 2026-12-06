@@ -1,43 +1,48 @@
+use crate::codyssi::problem::Problem;
 use std::collections::{BinaryHeap, HashSet};
 
-pub fn run() {
-    println!("  ├─ Problem 10 - Cyclops Chaos");
+pub struct Problem10;
 
-    let path = "input/codyssi/journey_to_atlantis/P10.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Problem for Problem10 {
+    fn run(&self) {
+        println!("  ├─ Problem 10 - Cyclops Chaos");
 
-    let mut grid: Vec<Vec<i64>> = Vec::new();
-    input
-        .split("\n")
-        .map(|line| {
-            line.split_whitespace()
-                .map(|x| x.parse::<i64>().unwrap())
-                .collect::<Vec<i64>>()
-        })
-        .for_each(|row| grid.push(row));
+        let path = "input/codyssi/journey_to_atlantis/P10.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    let mut safest = i64::MAX;
-    for row in grid.iter() {
-        safest = safest.min(row.iter().sum());
-    }
+        let mut grid: Vec<Vec<i64>> = Vec::new();
+        input
+            .split("\n")
+            .map(|line| {
+                line.split_whitespace()
+                    .map(|x| x.parse::<i64>().unwrap())
+                    .collect::<Vec<i64>>()
+            })
+            .for_each(|row| grid.push(row));
 
-    for i in 0..grid[0].len() {
-        let mut current = 0;
+        let mut safest = i64::MAX;
         for row in grid.iter() {
-            current += row[i];
+            safest = safest.min(row.iter().sum());
         }
-        safest = safest.min(current);
-    }
 
-    println!("  │  ├─ Part 1: {safest}");
-    println!(
-        "  │  ├─ Part 2: {}",
-        find_safest_path(&grid, (0, 0), (14, 14))
-    );
-    println!(
-        "  │  └─ Part 3: {}",
-        find_safest_path(&grid, (0, 0), (grid.len() - 1, grid[0].len() - 1))
-    );
+        for i in 0..grid[0].len() {
+            let mut current = 0;
+            for row in grid.iter() {
+                current += row[i];
+            }
+            safest = safest.min(current);
+        }
+
+        println!("  │  ├─ Part 1: {safest}");
+        println!(
+            "  │  ├─ Part 2: {}",
+            find_safest_path(&grid, (0, 0), (14, 14))
+        );
+        println!(
+            "  │  └─ Part 3: {}",
+            find_safest_path(&grid, (0, 0), (grid.len() - 1, grid[0].len() - 1))
+        );
+    }
 }
 
 fn find_safest_path(grid: &[Vec<i64>], start: (usize, usize), end: (usize, usize)) -> i64 {

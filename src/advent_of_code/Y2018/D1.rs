@@ -1,34 +1,39 @@
+use crate::advent_of_code::day::Day;
 use std::collections::HashSet;
 
-pub fn run() {
-    println!("  ├─ Day 1 - Chronal Calibration");
+pub struct Day1;
 
-    let path = "input/advent_of_code/Y2018/D1.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Day for Day1 {
+    fn run(&self) {
+        println!("  ├─ Day 1 - Chronal Calibration");
 
-    let changes = input
-        .lines()
-        .map(|x| x.parse::<i32>().unwrap())
-        .collect::<Vec<i32>>();
+        let path = "input/advent_of_code/Y2018/D1.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    println!("  │  ├─ Part 1: {}", changes.iter().sum::<i32>());
+        let changes = input
+            .lines()
+            .map(|x| x.parse::<i32>().unwrap())
+            .collect::<Vec<i32>>();
 
-    #[allow(unused_assignments)]
-    let mut twice = None;
-    let mut sum = 0;
-    let mut seen = HashSet::new();
-    seen.insert(0);
+        println!("  │  ├─ Part 1: {}", changes.iter().sum::<i32>());
 
-    let mut i = 0;
-    loop {
-        sum += changes[i % changes.len()];
-        if seen.contains(&sum) {
-            twice = Some(sum);
-            break;
+        #[allow(unused_assignments)]
+        let mut twice = None;
+        let mut sum = 0;
+        let mut seen = HashSet::new();
+        seen.insert(0);
+
+        let mut i = 0;
+        loop {
+            sum += changes[i % changes.len()];
+            if seen.contains(&sum) {
+                twice = Some(sum);
+                break;
+            }
+            seen.insert(sum);
+            i += 1;
         }
-        seen.insert(sum);
-        i += 1;
-    }
 
-    println!("  │  └─ Part 2: {}", twice.unwrap());
+        println!("  │  └─ Part 2: {}", twice.unwrap());
+    }
 }

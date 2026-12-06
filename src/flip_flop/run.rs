@@ -6,8 +6,8 @@ pub struct FlipFlop;
 impl Website for FlipFlop {
     fn execute(&self) {
         println!("Flip Flop");
-        let puzzles = [Y2025::PUZZLE];
+        let years = [Y2025::YEAR];
 
-        puzzles.iter().for_each(|puzzle| puzzle.execute());
+        years.iter().for_each(|year| year.execute());
     }
 }

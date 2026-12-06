@@ -1,17 +1,23 @@
-pub fn run() {
-    println!("  ├─ Day 1 - Trebuchet?!");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2023/D1.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day1;
 
-    let mut sum = input
-        .lines()
-        .map(|l| calibrate(l, convert_digit))
-        .sum::<u32>();
-    println!("  │  ├─ Part 1: {sum}");
+impl Day for Day1 {
+    fn run(&self) {
+        println!("  ├─ Day 1 - Trebuchet?!");
 
-    sum = input.lines().map(|l| calibrate(l, convert)).sum::<u32>();
-    println!("  │  └─ Part 2: {sum}");
+        let path = "input/advent_of_code/Y2023/D1.txt";
+        let input = std::fs::read_to_string(path).unwrap();
+
+        let mut sum = input
+            .lines()
+            .map(|l| calibrate(l, convert_digit))
+            .sum::<u32>();
+        println!("  │  ├─ Part 1: {sum}");
+
+        sum = input.lines().map(|l| calibrate(l, convert)).sum::<u32>();
+        println!("  │  └─ Part 2: {sum}");
+    }
 }
 
 fn calibrate(l: &str, convert: fn(char, &str) -> Option<u32>) -> u32 {

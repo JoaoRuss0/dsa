@@ -1,33 +1,39 @@
-pub fn run() {
-    println!("  ├─ Day 2 - Red-Nosed Reports");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2024/D2.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day2;
 
-    let reports = input
-        .lines()
-        .map(|l| {
-            l.split_whitespace()
-                .map(|c| c.parse::<i32>().unwrap())
-                .collect::<Vec<i32>>()
-        })
-        .collect::<Vec<Vec<i32>>>();
+impl Day for Day2 {
+    fn run(&self) {
+        println!("  ├─ Day 2 - Red-Nosed Reports");
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        reports
-            .clone()
-            .into_iter()
-            .filter(|report| is_safe(report))
-            .count()
-    );
-    println!(
-        "  │  └─ Part 2: {}",
-        reports
-            .into_iter()
-            .filter(|report| is_safe_dampener(report))
-            .count()
-    );
+        let path = "input/advent_of_code/Y2024/D2.txt";
+        let input = std::fs::read_to_string(path).unwrap();
+
+        let reports = input
+            .lines()
+            .map(|l| {
+                l.split_whitespace()
+                    .map(|c| c.parse::<i32>().unwrap())
+                    .collect::<Vec<i32>>()
+            })
+            .collect::<Vec<Vec<i32>>>();
+
+        println!(
+            "  │  ├─ Part 1: {}",
+            reports
+                .clone()
+                .into_iter()
+                .filter(|report| is_safe(report))
+                .count()
+        );
+        println!(
+            "  │  └─ Part 2: {}",
+            reports
+                .into_iter()
+                .filter(|report| is_safe_dampener(report))
+                .count()
+        );
+    }
 }
 
 fn calc_diff(report: &[i32]) -> Vec<i32> {

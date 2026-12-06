@@ -1,23 +1,28 @@
+use crate::advent_of_code::day::Day;
 use std::collections::HashSet;
 
 const INVALID_DOUBLE_CHARS: [&str; 4] = ["ab", "cd", "pq", "xy"];
 const VOWELS: [char; 5] = ['a', 'e', 'i', 'o', 'u'];
 
-pub fn run() {
-    println!("  ├─ Day 5 - Doesn't He Have Intern-Elves For This?");
+pub struct Day5;
 
-    let path = "input/advent_of_code/Y2015/D5.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Day for Day5 {
+    fn run(&self) {
+        println!("  ├─ Day 5 - Doesn't He Have Intern-Elves For This?");
 
-    let niceness = input.lines().map(is_nice).collect::<Vec<(bool, bool)>>();
-    println!(
-        "  │  ├─ Part 1: {}",
-        niceness.iter().filter(|&&(one, _)| one).count()
-    );
-    println!(
-        "  │  └─ Part 2: {}",
-        niceness.iter().filter(|&&(_, two)| two).count()
-    );
+        let path = "input/advent_of_code/Y2015/D5.txt";
+        let input = std::fs::read_to_string(path).unwrap();
+
+        let niceness = input.lines().map(is_nice).collect::<Vec<(bool, bool)>>();
+        println!(
+            "  │  ├─ Part 1: {}",
+            niceness.iter().filter(|&&(one, _)| one).count()
+        );
+        println!(
+            "  │  └─ Part 2: {}",
+            niceness.iter().filter(|&&(_, two)| two).count()
+        );
+    }
 }
 
 fn is_nice(word: &str) -> (bool, bool) {

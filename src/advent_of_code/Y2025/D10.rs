@@ -1,16 +1,22 @@
-pub fn run() {
-    println!("  ├─ Day 10 - Factory");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2025/D10.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day10;
 
-    let machines = input.lines().map(Machine::from).collect::<Vec<Machine>>();
+impl Day for Day10 {
+    fn run(&self) {
+        println!("  ├─ Day 10 - Factory");
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        machines.iter().map(|m| m.configure() as u32).sum::<u32>()
-    );
-    //println!("  │  └─ Part 2: {}", );
+        let path = "input/advent_of_code/Y2025/D10.txt";
+        let input = std::fs::read_to_string(path).unwrap();
+
+        let machines = input.lines().map(Machine::from).collect::<Vec<Machine>>();
+
+        println!(
+            "  │  ├─ Part 1: {}",
+            machines.iter().map(|m| m.configure() as u32).sum::<u32>()
+        );
+        //println!("  │  └─ Part 2: {}", );
+    }
 }
 
 struct Machine {

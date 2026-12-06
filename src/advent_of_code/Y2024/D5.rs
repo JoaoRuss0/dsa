@@ -1,44 +1,49 @@
+use crate::advent_of_code::day::Day;
 use std::collections::{HashMap, HashSet};
 
-pub fn run() {
-    println!("  ├─ Day 5 - Print Queue");
+pub struct Day5;
 
-    let path = "input/advent_of_code/Y2024/D5.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Day for Day5 {
+    fn run(&self) {
+        println!("  ├─ Day 5 - Print Queue");
 
-    let sections: Vec<&str> = input.split("\n\n").collect();
+        let path = "input/advent_of_code/Y2024/D5.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    let mut rules = HashMap::new();
+        let sections: Vec<&str> = input.split("\n\n").collect();
 
-    sections[0].lines().for_each(|l| {
-        let (prev, next) = l.split_once("|").unwrap();
-        rules
-            .entry(prev.parse::<usize>().unwrap())
-            .or_insert(HashSet::new())
-            .insert(next.parse::<usize>().unwrap());
-    });
+        let mut rules = HashMap::new();
 
-    let updates = sections[1]
-        .lines()
-        .map(|l| {
-            l.split(",")
-                .map(|s| s.parse::<usize>().unwrap())
-                .collect::<Vec<usize>>()
-        })
-        .collect::<Vec<Vec<usize>>>();
+        sections[0].lines().for_each(|l| {
+            let (prev, next) = l.split_once("|").unwrap();
+            rules
+                .entry(prev.parse::<usize>().unwrap())
+                .or_insert(HashSet::new())
+                .insert(next.parse::<usize>().unwrap());
+        });
 
-    let (correct, incorrect): (Vec<Vec<usize>>, Vec<Vec<usize>>) = updates
-        .into_iter()
-        .partition(|u| correctly_ordered(u, &rules));
+        let updates = sections[1]
+            .lines()
+            .map(|l| {
+                l.split(",")
+                    .map(|s| s.parse::<usize>().unwrap())
+                    .collect::<Vec<usize>>()
+            })
+            .collect::<Vec<Vec<usize>>>();
 
-    println!("  │  ├─ Part 1: {}", middles(correct));
+        let (correct, incorrect): (Vec<Vec<usize>>, Vec<Vec<usize>>) = updates
+            .into_iter()
+            .partition(|u| correctly_ordered(u, &rules));
 
-    let corrected = incorrect
-        .iter()
-        .map(|u| order(u.to_vec(), &rules))
-        .collect();
+        println!("  │  ├─ Part 1: {}", middles(correct));
 
-    println!("  │  └─ Part 2: {}", middles(corrected));
+        let corrected = incorrect
+            .iter()
+            .map(|u| order(u.to_vec(), &rules))
+            .collect();
+
+        println!("  │  └─ Part 2: {}", middles(corrected));
+    }
 }
 
 fn middles(updates: Vec<Vec<usize>>) -> usize {

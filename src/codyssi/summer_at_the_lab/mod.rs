@@ -5,5 +5,7 @@ mod P4;
 
 use crate::codyssi::challenge::Challenge;
 
-pub const CHALLENGE: Challenge =
-    Challenge::new("Summer at the Lab", &[P1::run, P2::run, P3::run, P4::run]);
+pub const CHALLENGE: Challenge = Challenge::new(
+    "Summer at the Lab",
+    &[&P1::Problem1, &P2::Problem2, &P3::Problem3, &P4::Problem4],
+);

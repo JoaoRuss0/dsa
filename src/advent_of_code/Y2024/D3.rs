@@ -1,23 +1,28 @@
+use crate::advent_of_code::day::Day;
 use regex::Regex;
 
-pub fn run() {
-    println!("  ├─ Day 3 - Mull It Over");
+pub struct Day3;
 
-    let path = "input/advent_of_code/Y2024/D3.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Day for Day3 {
+    fn run(&self) {
+        println!("  ├─ Day 3 - Mull It Over");
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        parse(&input).iter().map(|(m, n)| m * n).sum::<u32>()
-    );
+        let path = "input/advent_of_code/Y2024/D3.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  └─ Part 2: {}",
-        parse_enabled(&input)
-            .iter()
-            .map(|(m, n)| m * n)
-            .sum::<u32>()
-    );
+        println!(
+            "  │  ├─ Part 1: {}",
+            parse(&input).iter().map(|(m, n)| m * n).sum::<u32>()
+        );
+
+        println!(
+            "  │  └─ Part 2: {}",
+            parse_enabled(&input)
+                .iter()
+                .map(|(m, n)| m * n)
+                .sum::<u32>()
+        );
+    }
 }
 
 fn parse(input: &str) -> Vec<(u32, u32)> {

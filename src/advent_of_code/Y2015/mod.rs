@@ -6,4 +6,7 @@ mod D5;
 
 use crate::advent_of_code::year::Year;
 
-pub const YEAR: Year = Year::new(2015, &[D1::run, D2::run, D3::run, D4::run, D5::run]);
+pub const YEAR: Year = Year::new(
+    2015,
+    &[&D1::Day1, &D2::Day2, &D3::Day3, &D4::Day4, &D5::Day5],
+);

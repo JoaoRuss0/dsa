@@ -10,5 +10,6 @@ mod Y2023;
 mod Y2024;
 mod Y2025;
 mod Y2026;
+mod day;
 pub mod run;
 mod year;

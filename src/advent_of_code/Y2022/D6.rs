@@ -1,17 +1,22 @@
+use crate::advent_of_code::day::Day;
 use std::cmp::min;
 use std::collections::HashMap;
 
-pub fn run() {
-    println!("  ├─ Day 6 - Tuning Trouble");
+pub struct Day6;
 
-    let path = "input/advent_of_code/Y2022/D6.txt";
-    let input = std::fs::read_to_string(path)
-        .unwrap()
-        .chars()
-        .collect::<Vec<char>>();
+impl Day for Day6 {
+    fn run(&self) {
+        println!("  ├─ Day 6 - Tuning Trouble");
 
-    println!("  │  ├─ Part 1: {:?}", find_marker(&input, 4));
-    println!("  │  └─ Part 2: {:?}", find_marker(&input, 14));
+        let path = "input/advent_of_code/Y2022/D6.txt";
+        let input = std::fs::read_to_string(path)
+            .unwrap()
+            .chars()
+            .collect::<Vec<char>>();
+
+        println!("  │  ├─ Part 1: {:?}", find_marker(&input, 4));
+        println!("  │  └─ Part 2: {:?}", find_marker(&input, 14));
+    }
 }
 
 fn find_marker(input: &[char], sequence_size: usize) -> Option<usize> {

@@ -1,32 +1,38 @@
-pub fn run() {
-    println!("  ├─ Day 3 - Secret Entrance");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2025/D3.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day3;
 
-    let banks = input
-        .lines()
-        .map(|line| {
-            line.chars()
-                .map(|c| c.to_digit(10).unwrap() as u8)
-                .collect()
-        })
-        .collect::<Vec<Vec<u8>>>();
+impl Day for Day3 {
+    fn run(&self) {
+        println!("  ├─ Day 3 - Secret Entrance");
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        banks
-            .iter()
-            .map(|b| calculate_max_joltage(b, 2))
-            .sum::<usize>()
-    );
-    println!(
-        "  │  └─ Part 2: {}",
-        banks
-            .iter()
-            .map(|b| { calculate_max_joltage(b, 12) })
-            .sum::<usize>()
-    );
+        let path = "input/advent_of_code/Y2025/D3.txt";
+        let input = std::fs::read_to_string(path).unwrap();
+
+        let banks = input
+            .lines()
+            .map(|line| {
+                line.chars()
+                    .map(|c| c.to_digit(10).unwrap() as u8)
+                    .collect()
+            })
+            .collect::<Vec<Vec<u8>>>();
+
+        println!(
+            "  │  ├─ Part 1: {}",
+            banks
+                .iter()
+                .map(|b| calculate_max_joltage(b, 2))
+                .sum::<usize>()
+        );
+        println!(
+            "  │  └─ Part 2: {}",
+            banks
+                .iter()
+                .map(|b| { calculate_max_joltage(b, 12) })
+                .sum::<usize>()
+        );
+    }
 }
 
 fn calculate_max_joltage(bank: &[u8], quantity: usize) -> usize {

@@ -1,30 +1,36 @@
-pub fn run() {
-    println!("  ├─ Puzzle 4: Beach Cleanup");
+use crate::flip_flop::puzzle::Puzzle;
 
-    let path = "input/flip_flop/Y2025/P4.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Puzzle4;
 
-    let mut trash = input
-        .lines()
-        .map(|l| {
-            let split = l.split_once(",").unwrap();
-            Point {
-                x: split.0.parse::<u8>().unwrap(),
-                y: split.1.parse::<u8>().unwrap(),
-            }
-        })
-        .collect::<Vec<Point>>();
+impl Puzzle for Puzzle4 {
+    fn run(&self) {
+        println!("  ├─ Puzzle 4: Beach Cleanup");
 
-    let mut steps = walk(&trash, |x, y| x.step_manhattan(y));
-    println!("  │  ├─ Part 1: {}", steps);
+        let path = "input/flip_flop/Y2025/P4.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    steps = walk(&trash, |x, y| x.step_diagonally(y));
-    println!("  │  ├─ Part 2: {}", steps);
+        let mut trash = input
+            .lines()
+            .map(|l| {
+                let split = l.split_once(",").unwrap();
+                Point {
+                    x: split.0.parse::<u8>().unwrap(),
+                    y: split.1.parse::<u8>().unwrap(),
+                }
+            })
+            .collect::<Vec<Point>>();
 
-    let origin = Point { x: 0, y: 0 };
-    trash.sort_by_key(|a| origin.step_manhattan(a));
-    steps = walk(&trash, |x, y| x.step_diagonally(y));
-    println!("  │  └─ Part 3: {}", steps);
+        let mut steps = walk(&trash, |x, y| x.step_manhattan(y));
+        println!("  │  ├─ Part 1: {}", steps);
+
+        steps = walk(&trash, |x, y| x.step_diagonally(y));
+        println!("  │  ├─ Part 2: {}", steps);
+
+        let origin = Point { x: 0, y: 0 };
+        trash.sort_by_key(|a| origin.step_manhattan(a));
+        steps = walk(&trash, |x, y| x.step_diagonally(y));
+        println!("  │  └─ Part 3: {}", steps);
+    }
 }
 
 struct Point {

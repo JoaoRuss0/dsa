@@ -1,22 +1,27 @@
+use crate::advent_of_code::day::Day;
 use crate::advent_of_code::Y2025::D6::Operation::{Add, Multiply};
 
-pub fn run() {
-    println!("  ├─ Day 6 - Trash Compactor");
+pub struct Day6;
 
-    let path = "input/advent_of_code/Y2025/D6.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Day for Day6 {
+    fn run(&self) {
+        println!("  ├─ Day 6 - Trash Compactor");
 
-    let mut problems = parse_problem(&input);
-    println!(
-        "  │  ├─ Part 1: {}",
-        problems.iter().map(Problem::solve).sum::<usize>()
-    );
+        let path = "input/advent_of_code/Y2025/D6.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    problems = parse_problem_right_to_left(&input);
-    println!(
-        "  │  └─ Part 2: {}",
-        problems.iter().map(Problem::solve).sum::<usize>()
-    );
+        let mut problems = parse_problem(&input);
+        println!(
+            "  │  ├─ Part 1: {}",
+            problems.iter().map(Problem::solve).sum::<usize>()
+        );
+
+        problems = parse_problem_right_to_left(&input);
+        println!(
+            "  │  └─ Part 2: {}",
+            problems.iter().map(Problem::solve).sum::<usize>()
+        );
+    }
 }
 
 enum Operation {

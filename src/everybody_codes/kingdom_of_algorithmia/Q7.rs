@@ -1,57 +1,62 @@
+use crate::everybody_codes::quest::Quest;
 use std::cmp::Reverse;
 use std::collections::HashMap;
 
-pub fn run() {
-    println!("  ├─ Quest 7 - Not Fast but Furious");
+pub struct Quest7;
 
-    let mut path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P1.txt";
-    let mut input = std::fs::read_to_string(path).unwrap();
-    let mut devices = get_devices(input);
-    let mut track = vec!['='];
+impl Quest for Quest7 {
+    fn run(&self) {
+        println!("  ├─ Quest 7 - Not Fast but Furious");
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        rank_device_plans(&devices, &track, 10)
-    );
+        let mut path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P1.txt";
+        let mut input = std::fs::read_to_string(path).unwrap();
+        let mut devices = get_devices(input);
+        let mut track = vec!['='];
 
-    path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P2.txt";
-    input = std::fs::read_to_string(path).unwrap();
-    devices = get_devices(input);
+        println!(
+            "  │  ├─ Part 1: {}",
+            rank_device_plans(&devices, &track, 10)
+        );
 
-    path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P2_T.txt";
-    input = std::fs::read_to_string(path).unwrap();
-    track = get_track(input);
-    println!(
-        "  │  ├─ Part 2: {}",
-        rank_device_plans(&devices, &track, 10)
-    );
+        path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P2.txt";
+        input = std::fs::read_to_string(path).unwrap();
+        devices = get_devices(input);
 
-    path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P3.txt";
-    input = std::fs::read_to_string(path).unwrap();
-    devices = get_devices(input);
+        path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P2_T.txt";
+        input = std::fs::read_to_string(path).unwrap();
+        track = get_track(input);
+        println!(
+            "  │  ├─ Part 2: {}",
+            rank_device_plans(&devices, &track, 10)
+        );
 
-    path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P3_T.txt";
-    input = std::fs::read_to_string(path).unwrap();
-    track = get_track(input);
+        path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P3.txt";
+        input = std::fs::read_to_string(path).unwrap();
+        devices = get_devices(input);
 
-    let plan = devices.values().next().unwrap();
-    let knight_essence = run_laps(&track, plan, 2024, usize::MAX);
+        path = "input/everybody_codes/kingdom_of_algorithmia/Q7/P3_T.txt";
+        input = std::fs::read_to_string(path).unwrap();
+        track = get_track(input);
 
-    let mut plans = Vec::new();
-    combine(
-        HashMap::from([('+', 5), ('-', 3), ('=', 3)]),
-        Vec::new(),
-        &mut plans,
-    );
+        let plan = devices.values().next().unwrap();
+        let knight_essence = run_laps(&track, plan, 2024, usize::MAX);
 
-    println!(
-        "  │  └─ Part 3: {}",
-        plans
-            .iter()
-            .map(|p| run_laps(&track, p, 2024, knight_essence))
-            .filter(|&e| e > knight_essence)
-            .count()
-    );
+        let mut plans = Vec::new();
+        combine(
+            HashMap::from([('+', 5), ('-', 3), ('=', 3)]),
+            Vec::new(),
+            &mut plans,
+        );
+
+        println!(
+            "  │  └─ Part 3: {}",
+            plans
+                .iter()
+                .map(|p| run_laps(&track, p, 2024, knight_essence))
+                .filter(|&e| e > knight_essence)
+                .count()
+        );
+    }
 }
 
 fn get_devices(input: String) -> HashMap<String, Vec<char>> {

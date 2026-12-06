@@ -1,28 +1,34 @@
-pub fn run() {
-    println!("  ├─ Problem 14 - Crucial Crafting");
+use crate::codyssi::problem::Problem;
 
-    let path = "input/codyssi/journey_to_atlantis/P14.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Problem14;
 
-    let items: Vec<Item> = input.lines().map(Item::from).collect();
+impl Problem for Problem14 {
+    fn run(&self) {
+        println!("  ├─ Problem 14 - Crucial Crafting");
 
-    let mut sorted = items.clone();
-    sorted.sort_by(|prev, next| {
-        next.quality
-            .cmp(&prev.quality)
-            .then(next.cost.cmp(&prev.cost))
-    });
-    println!(
-        "  │  ├─ Part 1: {}",
-        sorted
-            .iter()
-            .take(5)
-            .map(|i| i.unique_materials)
-            .sum::<u32>()
-    );
+        let path = "input/codyssi/journey_to_atlantis/P14.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    //println!("  │  ├─ Part 2: {}", );
-    //println!("  │  └─ Part 3: {}", );
+        let items: Vec<Item> = input.lines().map(Item::from).collect();
+
+        let mut sorted = items.clone();
+        sorted.sort_by(|prev, next| {
+            next.quality
+                .cmp(&prev.quality)
+                .then(next.cost.cmp(&prev.cost))
+        });
+        println!(
+            "  │  ├─ Part 1: {}",
+            sorted
+                .iter()
+                .take(5)
+                .map(|i| i.unique_materials)
+                .sum::<u32>()
+        );
+
+        //println!("  │  ├─ Part 2: {}", );
+        //println!("  │  └─ Part 3: {}", );
+    }
 }
 
 #[derive(Clone, Debug)]

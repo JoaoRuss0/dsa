@@ -1,34 +1,40 @@
-pub fn run() {
-    println!("  ├─ Day 4 - The Ideal Stocking Stuffer");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2015/D4.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day4;
 
-    let key = input.lines().next().unwrap();
-    let mut i = 0;
+impl Day for Day4 {
+    fn run(&self) {
+        println!("  ├─ Day 4 - The Ideal Stocking Stuffer");
 
-    let mut five = None;
-    let mut six = None;
+        let path = "input/advent_of_code/Y2015/D4.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    loop {
-        let input = key.to_string() + i.to_string().as_str();
-        let hash = md5::compute(&input);
+        let key = input.lines().next().unwrap();
+        let mut i = 0;
 
-        if six.is_none() && hash[0] == 0 && hash[1] == 0 && hash[2] == 0 {
-            six = Some(i);
+        let mut five = None;
+        let mut six = None;
+
+        loop {
+            let input = key.to_string() + i.to_string().as_str();
+            let hash = md5::compute(&input);
+
+            if six.is_none() && hash[0] == 0 && hash[1] == 0 && hash[2] == 0 {
+                six = Some(i);
+            }
+
+            if five.is_none() && hash[0] == 0 && hash[1] == 0 && hash[2] & 0xF0 == 0 {
+                five = Some(i);
+            }
+
+            if five.is_some() && six.is_some() {
+                break;
+            }
+
+            i += 1;
         }
 
-        if five.is_none() && hash[0] == 0 && hash[1] == 0 && hash[2] & 0xF0 == 0 {
-            five = Some(i);
-        }
-
-        if five.is_some() && six.is_some() {
-            break;
-        }
-
-        i += 1;
+        println!("  │  ├─ Part 1: {}", five.unwrap());
+        println!("  │  └─ Part 2: {}", six.unwrap());
     }
-
-    println!("  │  ├─ Part 1: {}", five.unwrap());
-    println!("  │  └─ Part 2: {}", six.unwrap());
 }

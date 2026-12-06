@@ -1,39 +1,45 @@
-pub fn run() {
-    println!("  ├─ Quest 1 - The Battle for the Farmlands");
+use crate::everybody_codes::quest::Quest;
 
-    let mut path = "input/everybody_codes/kingdom_of_algorithmia/Q1/P1.txt";
-    let mut input = std::fs::read_to_string(path).unwrap();
+pub struct Quest1;
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        input.chars().map(get_enemy_potion_cost).sum::<u64>()
-    );
+impl Quest for Quest1 {
+    fn run(&self) {
+        println!("  ├─ Quest 1 - The Battle for the Farmlands");
 
-    path = "input/everybody_codes/kingdom_of_algorithmia/Q1/P2.txt";
-    input = std::fs::read_to_string(path).unwrap();
+        let mut path = "input/everybody_codes/kingdom_of_algorithmia/Q1/P1.txt";
+        let mut input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  ├─ Part 2: {}",
-        input
-            .chars()
-            .collect::<Vec<char>>()
-            .chunks(2)
-            .map(get_battle_cost)
-            .sum::<u64>()
-    );
+        println!(
+            "  │  ├─ Part 1: {}",
+            input.chars().map(get_enemy_potion_cost).sum::<u64>()
+        );
 
-    path = "input/everybody_codes/kingdom_of_algorithmia/Q1/P3.txt";
-    input = std::fs::read_to_string(path).unwrap();
+        path = "input/everybody_codes/kingdom_of_algorithmia/Q1/P2.txt";
+        input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  └─ Part 3: {}",
-        input
-            .chars()
-            .collect::<Vec<char>>()
-            .chunks(3)
-            .map(get_battle_cost)
-            .sum::<u64>()
-    );
+        println!(
+            "  │  ├─ Part 2: {}",
+            input
+                .chars()
+                .collect::<Vec<char>>()
+                .chunks(2)
+                .map(get_battle_cost)
+                .sum::<u64>()
+        );
+
+        path = "input/everybody_codes/kingdom_of_algorithmia/Q1/P3.txt";
+        input = std::fs::read_to_string(path).unwrap();
+
+        println!(
+            "  │  └─ Part 3: {}",
+            input
+                .chars()
+                .collect::<Vec<char>>()
+                .chunks(3)
+                .map(get_battle_cost)
+                .sum::<u64>()
+        );
+    }
 }
 
 fn get_enemy_potion_cost(enemy: char) -> u64 {

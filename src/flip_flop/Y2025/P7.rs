@@ -1,42 +1,47 @@
+use crate::flip_flop::puzzle::Puzzle;
 use crate::flip_flop::Y2025::P7::Direction::*;
 use crate::flip_flop::Y2025::P7::Direction3D::*;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::hash::{Hash, Hasher};
 
-pub fn run() {
-    println!("  ├─ Puzzle 7: Hyper Grids");
+pub struct Puzzle7;
 
-    let path = "input/flip_flop/Y2025/P7.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Puzzle for Puzzle7 {
+    fn run(&self) {
+        println!("  ├─ Puzzle 7: Hyper Grids");
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        input
-            .lines()
-            .map(|l| {
-                let split = l.split_once(" ").unwrap();
-                let grid = Grid::new(split.0.parse().unwrap(), split.1.parse().unwrap());
-                grid.find_all_shortest_paths()
-            })
-            .sum::<u16>()
-    );
+        let path = "input/flip_flop/Y2025/P7.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  ├─ Part 2: {}",
-        input
-            .lines()
-            .map(|l| {
-                let split = l.split_once(" ").unwrap();
-                let grid = Grid3D::new(
-                    split.0.parse().unwrap(),
-                    split.1.parse().unwrap(),
-                    split.0.parse().unwrap(),
-                );
-                grid.find_all_shortest_paths()
-            })
-            .sum::<u64>()
-    );
-    //println!("  │  └─ Part 3: {}",);
+        println!(
+            "  │  ├─ Part 1: {}",
+            input
+                .lines()
+                .map(|l| {
+                    let split = l.split_once(" ").unwrap();
+                    let grid = Grid::new(split.0.parse().unwrap(), split.1.parse().unwrap());
+                    grid.find_all_shortest_paths()
+                })
+                .sum::<u16>()
+        );
+
+        println!(
+            "  │  ├─ Part 2: {}",
+            input
+                .lines()
+                .map(|l| {
+                    let split = l.split_once(" ").unwrap();
+                    let grid = Grid3D::new(
+                        split.0.parse().unwrap(),
+                        split.1.parse().unwrap(),
+                        split.0.parse().unwrap(),
+                    );
+                    grid.find_all_shortest_paths()
+                })
+                .sum::<u64>()
+        );
+        //println!("  │  └─ Part 3: {}",);
+    }
 }
 
 #[derive(Eq, PartialEq, Hash, Copy, Clone)]

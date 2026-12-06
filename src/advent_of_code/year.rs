@@ -1,19 +1,19 @@
-use crate::problem::Problem;
+use crate::advent_of_code::day::Day;
 
-/// An Advent of Code year. Its problems are private to its module, and these fields are private
+/// An Advent of Code year. Its days are private to its module, and these fields are private
 /// here, so code elsewhere can only run all of it.
 pub struct Year {
     number: u16,
-    problems: &'static [Problem],
+    days: &'static [&'static dyn Day],
 }
 
 impl Year {
-    pub const fn new(number: u16, problems: &'static [Problem]) -> Self {
-        Year { number, problems }
+    pub const fn new(number: u16, days: &'static [&'static dyn Day]) -> Self {
+        Year { number, days }
     }
 
     pub fn execute(&self) {
         println!("Year {}", self.number);
-        self.problems.iter().for_each(|problem| problem());
+        self.days.iter().for_each(|day| day.run());
     }
 }

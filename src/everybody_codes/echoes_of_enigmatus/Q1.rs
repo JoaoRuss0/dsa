@@ -1,63 +1,68 @@
+use crate::everybody_codes::quest::Quest;
 use std::collections::HashSet;
 
-pub fn run() {
-    println!("  ├─ Quest 1 - EniCode");
+pub struct Quest1;
 
-    let mut path = "input/everybody_codes/echoes_of_enigmatus/Q1/P1.txt";
-    let mut input = std::fs::read_to_string(path).unwrap();
+impl Quest for Quest1 {
+    fn run(&self) {
+        println!("  ├─ Quest 1 - EniCode");
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        input
-            .lines()
-            .map(get_parameters)
-            .map(|p| get_last_remainders(p.X, &eni(p.A, p.X, p.M).1, p.X)
-                + get_last_remainders(p.Y, &eni(p.B, p.Y, p.M).1, p.X)
-                + get_last_remainders(p.Z, &eni(p.C, p.Z, p.M).1, p.X))
-            .max()
-            .unwrap()
-    );
+        let mut path = "input/everybody_codes/echoes_of_enigmatus/Q1/P1.txt";
+        let mut input = std::fs::read_to_string(path).unwrap();
 
-    path = "input/everybody_codes/echoes_of_enigmatus/Q1/P2.txt";
-    input = std::fs::read_to_string(path).unwrap();
+        println!(
+            "  │  ├─ Part 1: {}",
+            input
+                .lines()
+                .map(get_parameters)
+                .map(|p| get_last_remainders(p.X, &eni(p.A, p.X, p.M).1, p.X)
+                    + get_last_remainders(p.Y, &eni(p.B, p.Y, p.M).1, p.X)
+                    + get_last_remainders(p.Z, &eni(p.C, p.Z, p.M).1, p.X))
+                .max()
+                .unwrap()
+        );
 
-    println!(
-        "  │  ├─ Part 2: {}",
-        input
-            .lines()
-            .map(get_parameters)
-            .map(|p| {
-                get_last_remainders(5, &eni(p.A, p.X, p.M).1, p.X)
-                    + get_last_remainders(5, &eni(p.B, p.Y, p.M).1, p.X)
-                    + get_last_remainders(5, &eni(p.C, p.Z, p.M).1, p.X)
-            })
-            .max()
-            .unwrap()
-    );
+        path = "input/everybody_codes/echoes_of_enigmatus/Q1/P2.txt";
+        input = std::fs::read_to_string(path).unwrap();
 
-    path = "input/everybody_codes/echoes_of_enigmatus/Q1/P3.txt";
-    input = std::fs::read_to_string(path).unwrap();
+        println!(
+            "  │  ├─ Part 2: {}",
+            input
+                .lines()
+                .map(get_parameters)
+                .map(|p| {
+                    get_last_remainders(5, &eni(p.A, p.X, p.M).1, p.X)
+                        + get_last_remainders(5, &eni(p.B, p.Y, p.M).1, p.X)
+                        + get_last_remainders(5, &eni(p.C, p.Z, p.M).1, p.X)
+                })
+                .max()
+                .unwrap()
+        );
 
-    println!(
-        "  │  └─ Part 3: {}",
-        input
-            .lines()
-            .map(get_parameters)
-            .map(|p| {
-                let mut result = 0;
+        path = "input/everybody_codes/echoes_of_enigmatus/Q1/P3.txt";
+        input = std::fs::read_to_string(path).unwrap();
 
-                let (mut loop_start, mut remainders) = eni(p.A, p.X, p.M);
-                result += sum_remainders(&remainders, p.X, loop_start);
-                (loop_start, remainders) = eni(p.B, p.Y, p.M);
-                result += sum_remainders(&remainders, p.Y, loop_start);
-                (loop_start, remainders) = eni(p.C, p.Z, p.M);
-                result += sum_remainders(&remainders, p.Z, loop_start);
+        println!(
+            "  │  └─ Part 3: {}",
+            input
+                .lines()
+                .map(get_parameters)
+                .map(|p| {
+                    let mut result = 0;
 
-                result
-            })
-            .max()
-            .unwrap()
-    );
+                    let (mut loop_start, mut remainders) = eni(p.A, p.X, p.M);
+                    result += sum_remainders(&remainders, p.X, loop_start);
+                    (loop_start, remainders) = eni(p.B, p.Y, p.M);
+                    result += sum_remainders(&remainders, p.Y, loop_start);
+                    (loop_start, remainders) = eni(p.C, p.Z, p.M);
+                    result += sum_remainders(&remainders, p.Z, loop_start);
+
+                    result
+                })
+                .max()
+                .unwrap()
+        );
+    }
 }
 
 fn eni(n: usize, exp: usize, modulo: usize) -> (Option<usize>, Vec<u64>) {

@@ -1,26 +1,31 @@
+use crate::flip_flop::puzzle::Puzzle;
 use std::collections::HashMap;
 
-pub fn run() {
-    println!("  ├─ Puzzle 2: Rollercoaster Heights");
+pub struct Puzzle2;
 
-    let path = "input/flip_flop/Y2025/P2.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Puzzle for Puzzle2 {
+    fn run(&self) {
+        println!("  ├─ Puzzle 2: Rollercoaster Heights");
 
-    let movements: Vec<char> = input.chars().collect();
-    let peaks = calculate_peaks(movements);
+        let path = "input/flip_flop/Y2025/P2.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        peaks.iter().map(|p| p.0).max().unwrap()
-    );
-    println!(
-        "  │  ├─ Part 2: {}",
-        peaks.iter().map(|p| p.1).max().unwrap()
-    );
-    println!(
-        "  │  └─ Part 3: {}",
-        peaks.iter().map(|p| p.2).max().unwrap()
-    );
+        let movements: Vec<char> = input.chars().collect();
+        let peaks = calculate_peaks(movements);
+
+        println!(
+            "  │  ├─ Part 1: {}",
+            peaks.iter().map(|p| p.0).max().unwrap()
+        );
+        println!(
+            "  │  ├─ Part 2: {}",
+            peaks.iter().map(|p| p.1).max().unwrap()
+        );
+        println!(
+            "  │  └─ Part 3: {}",
+            peaks.iter().map(|p| p.2).max().unwrap()
+        );
+    }
 }
 
 fn calculate_peaks(movements: Vec<char>) -> Vec<(i64, i64, i64)> {

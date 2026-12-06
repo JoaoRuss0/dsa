@@ -1,43 +1,48 @@
+use crate::advent_of_code::day::Day;
 use std::collections::HashSet;
 
-pub fn run() {
-    println!("  ├─ Day 3 - Perfectly Spherical Houses in a Vacuum");
+pub struct Day3;
 
-    let path = "input/advent_of_code/Y2015/D3.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Day for Day3 {
+    fn run(&self) {
+        println!("  ├─ Day 3 - Perfectly Spherical Houses in a Vacuum");
 
-    let mut delivered = HashSet::new();
-    delivered.insert((0, 0));
+        let path = "input/advent_of_code/Y2015/D3.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    let mut santa = (0, 0);
-    for d in input.chars() {
-        direct(d, &mut santa);
-        delivered.insert(santa);
-    }
+        let mut delivered = HashSet::new();
+        delivered.insert((0, 0));
 
-    println!("  │  ├─ Part 1: {}", delivered.len());
+        let mut santa = (0, 0);
+        for d in input.chars() {
+            direct(d, &mut santa);
+            delivered.insert(santa);
+        }
 
-    santa.0 = 0;
-    santa.1 = 0;
+        println!("  │  ├─ Part 1: {}", delivered.len());
 
-    delivered.clear();
-    delivered.insert((0, 0));
+        santa.0 = 0;
+        santa.1 = 0;
 
-    let mut robot = (0, 0);
-    for (i, d) in input.chars().enumerate() {
-        match i % 2 {
-            0 => {
-                direct(d, &mut santa);
-                delivered.insert(santa);
-            }
-            _ => {
-                direct(d, &mut robot);
-                delivered.insert(robot);
+        delivered.clear();
+        delivered.insert((0, 0));
+
+        let mut robot = (0, 0);
+        for (i, d) in input.chars().enumerate() {
+            match i % 2 {
+                0 => {
+                    direct(d, &mut santa);
+                    delivered.insert(santa);
+                }
+                _ => {
+                    direct(d, &mut robot);
+                    delivered.insert(robot);
+                }
             }
         }
-    }
 
-    println!("  │  └─ Part 2: {}", delivered.len());
+        println!("  │  └─ Part 2: {}", delivered.len());
+    }
 }
 
 fn direct(d: char, (x, y): &mut (i32, i32)) {

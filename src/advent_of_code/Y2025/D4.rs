@@ -1,17 +1,22 @@
+use crate::advent_of_code::day::Day;
 use crate::advent_of_code::Y2025::D4::Direction::*;
 
-pub fn run() {
-    println!("  ├─ Day 4 - Printing Department");
+pub struct Day4;
 
-    let path = "input/advent_of_code/Y2025/D4.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Day for Day4 {
+    fn run(&self) {
+        println!("  ├─ Day 4 - Printing Department");
 
-    let mut grid = Grid::from(input);
+        let path = "input/advent_of_code/Y2025/D4.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    let first_removal = grid.remove_accessible_rolls();
+        let mut grid = Grid::from(input);
 
-    println!("  │  ├─ Part 1: {}", first_removal);
-    println!("  │  └─ Part 2: {}", first_removal + grid.clean());
+        let first_removal = grid.remove_accessible_rolls();
+
+        println!("  │  ├─ Part 1: {}", first_removal);
+        println!("  │  └─ Part 2: {}", first_removal + grid.clean());
+    }
 }
 
 struct Grid {

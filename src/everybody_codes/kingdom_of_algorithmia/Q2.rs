@@ -1,49 +1,54 @@
+use crate::everybody_codes::quest::Quest;
 use std::collections::{HashMap, HashSet};
 
-pub fn run() {
-    println!("  ├─ Quest 2 - The Runes of Power");
+pub struct Quest2;
 
-    let (mut words, mut sections) =
-        read_file("input/everybody_codes/kingdom_of_algorithmia/Q2/P1.txt".to_string());
+impl Quest for Quest2 {
+    fn run(&self) {
+        println!("  ├─ Quest 2 - The Runes of Power");
 
-    let word_count = get_word_count_in_inscription(words, sections[0].to_string());
+        let (mut words, mut sections) =
+            read_file("input/everybody_codes/kingdom_of_algorithmia/Q2/P1.txt".to_string());
 
-    println!("  │  ├─ Part 1: {word_count}");
+        let word_count = get_word_count_in_inscription(words, sections[0].to_string());
 
-    (words, sections) =
-        read_file("input/everybody_codes/kingdom_of_algorithmia/Q2/P2.txt".to_string());
+        println!("  │  ├─ Part 1: {word_count}");
 
-    let mut matrix = sections.iter().map(|s| s.chars().collect()).collect();
-    let mut symbol_count =
-        get_in_matrix_inscription(words, matrix, false, vec![search_forward, search_backwards]);
+        (words, sections) =
+            read_file("input/everybody_codes/kingdom_of_algorithmia/Q2/P2.txt".to_string());
 
-    println!("  │  ├─ Part 2: {symbol_count}");
+        let mut matrix = sections.iter().map(|s| s.chars().collect()).collect();
+        let mut symbol_count =
+            get_in_matrix_inscription(words, matrix, false, vec![search_forward, search_backwards]);
 
-    (words, sections) =
-        read_file("input/everybody_codes/kingdom_of_algorithmia/Q2/P3.txt".to_string());
+        println!("  │  ├─ Part 2: {symbol_count}");
 
-    matrix = sections
-        .iter()
-        .map(|s| s.chars().collect::<Vec<char>>())
-        .collect();
+        (words, sections) =
+            read_file("input/everybody_codes/kingdom_of_algorithmia/Q2/P3.txt".to_string());
 
-    let wrapped_downwards_search =
-        |a: &str, b: &[Vec<char>], c: (usize, usize), _: bool| search_downwards(a, b, c);
-    let wrapped_upwards_search =
-        |a: &str, b: &[Vec<char>], c: (usize, usize), _: bool| search_upwards(a, b, c);
+        matrix = sections
+            .iter()
+            .map(|s| s.chars().collect::<Vec<char>>())
+            .collect();
 
-    symbol_count = get_in_matrix_inscription(
-        words,
-        matrix,
-        true,
-        vec![
-            search_forward,
-            search_backwards,
-            wrapped_downwards_search,
-            wrapped_upwards_search,
-        ],
-    );
-    println!("  │  └─ Part 3: {symbol_count}");
+        let wrapped_downwards_search =
+            |a: &str, b: &[Vec<char>], c: (usize, usize), _: bool| search_downwards(a, b, c);
+        let wrapped_upwards_search =
+            |a: &str, b: &[Vec<char>], c: (usize, usize), _: bool| search_upwards(a, b, c);
+
+        symbol_count = get_in_matrix_inscription(
+            words,
+            matrix,
+            true,
+            vec![
+                search_forward,
+                search_backwards,
+                wrapped_downwards_search,
+                wrapped_upwards_search,
+            ],
+        );
+        println!("  │  └─ Part 3: {symbol_count}");
+    }
 }
 
 fn read_file(path: String) -> (HashMap<char, Vec<String>>, Vec<String>) {

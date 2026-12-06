@@ -1,26 +1,32 @@
-pub fn run() {
-    println!("  ├─ Problem 11 - Games in a Storm");
+use crate::codyssi::problem::Problem;
 
-    let path = "input/codyssi/journey_to_atlantis/P11.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Problem11;
 
-    let numbers_and_base = input
-        .lines()
-        .map(|line| line.split_once(" ").unwrap())
-        .map(|(a, b)| (a, b.parse::<u64>().unwrap()))
-        .collect::<Vec<(&str, u64)>>();
+impl Problem for Problem11 {
+    fn run(&self) {
+        println!("  ├─ Problem 11 - Games in a Storm");
 
-    let base_10 = numbers_and_base
-        .iter()
-        .map(|&(number, base)| convert_from_custom_base(number, base))
-        .collect::<Vec<u64>>();
+        let path = "input/codyssi/journey_to_atlantis/P11.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    println!("  │  ├─ Part 1: {}", base_10.iter().max().unwrap());
+        let numbers_and_base = input
+            .lines()
+            .map(|line| line.split_once(" ").unwrap())
+            .map(|(a, b)| (a, b.parse::<u64>().unwrap()))
+            .collect::<Vec<(&str, u64)>>();
 
-    let sum = base_10.iter().sum();
-    println!("  │  ├─ Part 2: {}", convert_to_custom_base(sum, 68));
+        let base_10 = numbers_and_base
+            .iter()
+            .map(|&(number, base)| convert_from_custom_base(number, base))
+            .collect::<Vec<u64>>();
 
-    println!("  │  └─ Part 3: {}", find_smallest_4_digit_base(sum));
+        println!("  │  ├─ Part 1: {}", base_10.iter().max().unwrap());
+
+        let sum = base_10.iter().sum();
+        println!("  │  ├─ Part 2: {}", convert_to_custom_base(sum, 68));
+
+        println!("  │  └─ Part 3: {}", find_smallest_4_digit_base(sum));
+    }
 }
 
 pub fn find_smallest_4_digit_base(number: u64) -> u64 {

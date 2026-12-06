@@ -1,21 +1,26 @@
+use crate::advent_of_code::day::Day;
 use std::collections::{BTreeSet, HashSet};
 use std::hash::Hash;
 
-pub fn run() {
-    println!("  ├─ Day 6 - Guard Gallivant");
+pub struct Day6;
 
-    let path = "input/advent_of_code/Y2024/D6.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Day for Day6 {
+    fn run(&self) {
+        println!("  ├─ Day 6 - Guard Gallivant");
 
-    let (mut grid, start) = parse(input);
-    let start = Pose::new(start, Direction::North);
-    let (poses, _) = walk(start, &grid);
+        let path = "input/advent_of_code/Y2024/D6.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        poses.iter().map(|p| p.p).collect::<HashSet<Point>>().len()
-    );
-    println!("  │  └─ Part 2: {}", loops(poses, &mut grid));
+        let (mut grid, start) = parse(input);
+        let start = Pose::new(start, Direction::North);
+        let (poses, _) = walk(start, &grid);
+
+        println!(
+            "  │  ├─ Part 1: {}",
+            poses.iter().map(|p| p.p).collect::<HashSet<Point>>().len()
+        );
+        println!("  │  └─ Part 2: {}", loops(poses, &mut grid));
+    }
 }
 
 #[derive(Debug, Clone, Copy, Eq, PartialEq, Hash, Ord, PartialOrd)]

@@ -1,13 +1,19 @@
-pub fn run() {
-    println!("  ├─ Day 4 - Ceres Search");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2024/D4.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day4;
 
-    let grid = Grid::parse(&input);
+impl Day for Day4 {
+    fn run(&self) {
+        println!("  ├─ Day 4 - Ceres Search");
 
-    println!("  │  ├─ Part 1: {}", grid.matches("XMAS"));
-    println!("  │  └─ Part 2: {}", grid.cross_matches("MAS"));
+        let path = "input/advent_of_code/Y2024/D4.txt";
+        let input = std::fs::read_to_string(path).unwrap();
+
+        let grid = Grid::parse(&input);
+
+        println!("  │  ├─ Part 1: {}", grid.matches("XMAS"));
+        println!("  │  └─ Part 2: {}", grid.cross_matches("MAS"));
+    }
 }
 
 #[derive(Debug, Copy, Clone)]

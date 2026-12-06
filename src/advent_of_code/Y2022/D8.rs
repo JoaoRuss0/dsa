@@ -1,20 +1,26 @@
-pub fn run() {
-    println!("  ├─ Day 8 - Treetop Tree House");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2022/D8.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day8;
 
-    let forest = input
-        .lines()
-        .map(|l| {
-            l.chars()
-                .map(|c| c.to_digit(10).unwrap() as i32)
-                .collect::<Vec<i32>>()
-        })
-        .collect::<Vec<Vec<i32>>>();
+impl Day for Day8 {
+    fn run(&self) {
+        println!("  ├─ Day 8 - Treetop Tree House");
 
-    println!("  │  ├─ Part 1: {}", sweep(&forest));
-    //println!("  │  └─ Part 2: {}", );
+        let path = "input/advent_of_code/Y2022/D8.txt";
+        let input = std::fs::read_to_string(path).unwrap();
+
+        let forest = input
+            .lines()
+            .map(|l| {
+                l.chars()
+                    .map(|c| c.to_digit(10).unwrap() as i32)
+                    .collect::<Vec<i32>>()
+            })
+            .collect::<Vec<Vec<i32>>>();
+
+        println!("  │  ├─ Part 1: {}", sweep(&forest));
+        //println!("  │  └─ Part 2: {}", );
+    }
 }
 
 fn sweep(forest: &[Vec<i32>]) -> usize {

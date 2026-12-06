@@ -1,24 +1,29 @@
+use crate::advent_of_code::day::Day;
 use std::cmp::min;
 
-pub fn run() {
-    println!("  ├─ Day 5 - Supply Stacks");
+pub struct Day5;
 
-    let path = "input/advent_of_code/Y2022/D5.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Day for Day5 {
+    fn run(&self) {
+        println!("  ├─ Day 5 - Supply Stacks");
 
-    let (start_state, moves_str) = input.split_once("\n\n").unwrap();
-    let mut crates = CrateStacks::from(start_state);
-    let moves = moves_str.lines().map(Move::from).collect::<Vec<Move>>();
-    moves.iter().for_each(|m| {
-        crates.move_single(m);
-    });
-    println!("  │  ├─ Part 1: {}", crates.header());
+        let path = "input/advent_of_code/Y2022/D5.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    crates = CrateStacks::from(start_state);
-    moves.iter().for_each(|m| {
-        crates.move_batch(m);
-    });
-    println!("  │  └─ Part 2: {}", crates.header());
+        let (start_state, moves_str) = input.split_once("\n\n").unwrap();
+        let mut crates = CrateStacks::from(start_state);
+        let moves = moves_str.lines().map(Move::from).collect::<Vec<Move>>();
+        moves.iter().for_each(|m| {
+            crates.move_single(m);
+        });
+        println!("  │  ├─ Part 1: {}", crates.header());
+
+        crates = CrateStacks::from(start_state);
+        moves.iter().for_each(|m| {
+            crates.move_batch(m);
+        });
+        println!("  │  └─ Part 2: {}", crates.header());
+    }
 }
 
 #[derive(Debug)]

@@ -1,26 +1,32 @@
-pub fn run() {
-    println!("  ├─ Problem 1 - Handling the Budget");
+use crate::codyssi::problem::Problem;
 
-    let path = "input/codyssi/summer_at_the_lab/P1.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Problem1;
 
-    let mut prices = input
-        .lines()
-        .map(|line| line.parse::<u32>().unwrap())
-        .collect::<Vec<u32>>();
+impl Problem for Problem1 {
+    fn run(&self) {
+        println!("  ├─ Problem 1 - Handling the Budget");
 
-    let discount = prices
-        .iter()
-        .enumerate()
-        .map(|(i, a)| match i % 2 == 0 {
-            true => *a as i64,
-            false => -(*a as i64),
-        })
-        .sum::<i64>();
+        let path = "input/codyssi/summer_at_the_lab/P1.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    prices.sort_by(|a, b| b.cmp(a));
+        let mut prices = input
+            .lines()
+            .map(|line| line.parse::<u32>().unwrap())
+            .collect::<Vec<u32>>();
 
-    println!("  │  ├─ Part 1: {}", prices.iter().sum::<u32>());
-    println!("  │  ├─ Part 2: {}", prices.iter().skip(20).sum::<u32>());
-    println!("  │  └─ Part 3: {discount}");
+        let discount = prices
+            .iter()
+            .enumerate()
+            .map(|(i, a)| match i % 2 == 0 {
+                true => *a as i64,
+                false => -(*a as i64),
+            })
+            .sum::<i64>();
+
+        prices.sort_by(|a, b| b.cmp(a));
+
+        println!("  │  ├─ Part 1: {}", prices.iter().sum::<u32>());
+        println!("  │  ├─ Part 2: {}", prices.iter().skip(20).sum::<u32>());
+        println!("  │  └─ Part 3: {discount}");
+    }
 }

@@ -1,34 +1,40 @@
-pub fn run() {
-    println!("  ├─ Day 2 - Secret Entrance");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2025/D2.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day2;
 
-    let ranges = input
-        .lines()
-        .next()
-        .unwrap()
-        .split(",")
-        .map(Range::from)
-        .collect::<Vec<Range>>();
+impl Day for Day2 {
+    fn run(&self) {
+        println!("  ├─ Day 2 - Secret Entrance");
 
-    let invalid = ranges
-        .iter()
-        .flat_map(Range::compute_invalid)
-        .collect::<Vec<InvalidInRange>>();
+        let path = "input/advent_of_code/Y2025/D2.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        invalid
+        let ranges = input
+            .lines()
+            .next()
+            .unwrap()
+            .split(",")
+            .map(Range::from)
+            .collect::<Vec<Range>>();
+
+        let invalid = ranges
             .iter()
-            .filter(|i| i.twice)
-            .map(|i| i.number)
-            .sum::<usize>()
-    );
-    println!(
-        "  │  └─ Part 2: {}",
-        invalid.iter().map(|i| i.number).sum::<usize>()
-    );
+            .flat_map(Range::compute_invalid)
+            .collect::<Vec<InvalidInRange>>();
+
+        println!(
+            "  │  ├─ Part 1: {}",
+            invalid
+                .iter()
+                .filter(|i| i.twice)
+                .map(|i| i.number)
+                .sum::<usize>()
+        );
+        println!(
+            "  │  └─ Part 2: {}",
+            invalid.iter().map(|i| i.number).sum::<usize>()
+        );
+    }
 }
 
 struct InvalidInRange {

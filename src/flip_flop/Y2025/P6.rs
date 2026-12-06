@@ -1,51 +1,57 @@
-pub fn run() {
-    println!("  ├─ Puzzle 6: Bird Spotters");
+use crate::flip_flop::puzzle::Puzzle;
 
-    let path = "input/flip_flop/Y2025/P6.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Puzzle6;
 
-    let birds = input
-        .lines()
-        .map(|l| {
-            let split = l.split_once(',').unwrap();
-            (
-                split.0.parse::<i64>().unwrap(),
-                split.1.parse::<i64>().unwrap(),
-            )
-        })
-        .map(|(x, y)| Bird::new(x, y))
-        .collect::<Vec<Bird>>();
+impl Puzzle for Puzzle6 {
+    fn run(&self) {
+        println!("  ├─ Puzzle 6: Bird Spotters");
 
-    let grid = Grid {
-        height: 1000,
-        width: 1000,
-    };
+        let path = "input/flip_flop/Y2025/P6.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    let mut simulation = Simulation::new(grid, birds);
-    simulation.simulate(100);
-    println!("  │  ├─ Part 1: {}", simulation.snap_picture());
-
-    simulation.reset();
-    println!(
-        "  │  ├─ Part 2: {}",
-        (0..1000)
-            .map(|_| {
-                simulation.simulate(3600);
-                simulation.snap_picture() as u64
+        let birds = input
+            .lines()
+            .map(|l| {
+                let split = l.split_once(',').unwrap();
+                (
+                    split.0.parse::<i64>().unwrap(),
+                    split.1.parse::<i64>().unwrap(),
+                )
             })
-            .sum::<u64>()
-    );
+            .map(|(x, y)| Bird::new(x, y))
+            .collect::<Vec<Bird>>();
 
-    simulation.reset();
-    println!(
-        "  │  └─ Part 3: {}",
-        (0..1000)
-            .map(|_| {
-                simulation.simulate(31556926);
-                simulation.snap_picture() as u64
-            })
-            .sum::<u64>()
-    );
+        let grid = Grid {
+            height: 1000,
+            width: 1000,
+        };
+
+        let mut simulation = Simulation::new(grid, birds);
+        simulation.simulate(100);
+        println!("  │  ├─ Part 1: {}", simulation.snap_picture());
+
+        simulation.reset();
+        println!(
+            "  │  ├─ Part 2: {}",
+            (0..1000)
+                .map(|_| {
+                    simulation.simulate(3600);
+                    simulation.snap_picture() as u64
+                })
+                .sum::<u64>()
+        );
+
+        simulation.reset();
+        println!(
+            "  │  └─ Part 3: {}",
+            (0..1000)
+                .map(|_| {
+                    simulation.simulate(31556926);
+                    simulation.snap_picture() as u64
+                })
+                .sum::<u64>()
+        );
+    }
 }
 
 struct Simulation {

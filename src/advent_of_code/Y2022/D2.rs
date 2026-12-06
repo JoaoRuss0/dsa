@@ -1,43 +1,49 @@
-pub fn run() {
-    println!("  ├─ Day 2 - Rock Paper Scissors");
+use crate::advent_of_code::day::Day;
 
-    let path = "input/advent_of_code/Y2022/D2.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Day2;
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        input
-            .lines()
-            .map(|l| {
-                let (player2, me) = l
-                    .split_once(' ')
-                    .map(|(a, b)| (Shape::from(a), Shape::from(b)))
-                    .unwrap();
-                me.score() + me.outcome(&player2).score()
-            })
-            .sum::<u32>()
-    );
+impl Day for Day2 {
+    fn run(&self) {
+        println!("  ├─ Day 2 - Rock Paper Scissors");
 
-    println!(
-        "  │  └─ Part 2: {}",
-        input
-            .lines()
-            .map(|l| {
-                let (play, outcome) = l
-                    .split_once(' ')
-                    .map(|(a, b)| (Shape::from(a), Outcome::from(b)))
-                    .unwrap();
+        let path = "input/advent_of_code/Y2022/D2.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-                let play_score = match outcome {
-                    Outcome::Won => play.loses_to().score(),
-                    Outcome::Lost => play.beats().score(),
-                    Outcome::Tied => play.score(),
-                };
+        println!(
+            "  │  ├─ Part 1: {}",
+            input
+                .lines()
+                .map(|l| {
+                    let (player2, me) = l
+                        .split_once(' ')
+                        .map(|(a, b)| (Shape::from(a), Shape::from(b)))
+                        .unwrap();
+                    me.score() + me.outcome(&player2).score()
+                })
+                .sum::<u32>()
+        );
 
-                play_score + outcome.score()
-            })
-            .sum::<u32>()
-    );
+        println!(
+            "  │  └─ Part 2: {}",
+            input
+                .lines()
+                .map(|l| {
+                    let (play, outcome) = l
+                        .split_once(' ')
+                        .map(|(a, b)| (Shape::from(a), Outcome::from(b)))
+                        .unwrap();
+
+                    let play_score = match outcome {
+                        Outcome::Won => play.loses_to().score(),
+                        Outcome::Lost => play.beats().score(),
+                        Outcome::Tied => play.score(),
+                    };
+
+                    play_score + outcome.score()
+                })
+                .sum::<u32>()
+        );
+    }
 }
 
 #[derive(PartialEq, Eq, Clone, Copy)]

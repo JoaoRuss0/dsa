@@ -1,47 +1,53 @@
-pub fn run() {
-    println!("  ├─ Problem 12 - Challenging the Whirlpool");
+use crate::codyssi::problem::Problem;
 
-    let path = "input/codyssi/journey_to_atlantis/P12.txt";
-    let input = std::fs::read_to_string(path).unwrap();
-    let sections = input.split("\n\n").collect::<Vec<&str>>();
+pub struct Problem12;
 
-    let grid: Vec<Vec<i64>> = sections[0]
-        .split("\n")
-        .map(|line| {
-            line.split_whitespace()
-                .map(|c| c.parse::<i64>().unwrap())
-                .collect()
-        })
-        .collect();
+impl Problem for Problem12 {
+    fn run(&self) {
+        println!("  ├─ Problem 12 - Challenging the Whirlpool");
 
-    let instructions = sections[1]
-        .lines()
-        .map(Instruction::of)
-        .collect::<Vec<Instruction>>();
+        let path = "input/codyssi/journey_to_atlantis/P12.txt";
+        let input = std::fs::read_to_string(path).unwrap();
+        let sections = input.split("\n\n").collect::<Vec<&str>>();
 
-    let flow_control = sections[2]
-        .lines()
-        .filter(|line| !line.eq(&"TAKE"))
-        .map(FlowControlInstruction::of)
-        .collect::<Vec<FlowControlInstruction>>();
+        let grid: Vec<Vec<i64>> = sections[0]
+            .split("\n")
+            .map(|line| {
+                line.split_whitespace()
+                    .map(|c| c.parse::<i64>().unwrap())
+                    .collect()
+            })
+            .collect();
 
-    let mut applied = grid.clone();
-    apply_instructions(&mut applied, &instructions);
+        let instructions = sections[1]
+            .lines()
+            .map(Instruction::of)
+            .collect::<Vec<Instruction>>();
 
-    println!("  │  ├─ Part 1: {}", get_largest_sum(&applied));
+        let flow_control = sections[2]
+            .lines()
+            .filter(|line| !line.eq(&"TAKE"))
+            .map(FlowControlInstruction::of)
+            .collect::<Vec<FlowControlInstruction>>();
 
-    let mut controlled = instructions.clone();
-    applied = grid.clone();
-    perform_flow_control(&flow_control, &mut controlled, &mut applied);
-    println!("  │  ├─ Part 2: {}", get_largest_sum(&applied));
+        let mut applied = grid.clone();
+        apply_instructions(&mut applied, &instructions);
 
-    let mut controlled = instructions.clone();
-    applied = grid.clone();
+        println!("  │  ├─ Part 1: {}", get_largest_sum(&applied));
 
-    while !controlled.is_empty() {
+        let mut controlled = instructions.clone();
+        applied = grid.clone();
         perform_flow_control(&flow_control, &mut controlled, &mut applied);
+        println!("  │  ├─ Part 2: {}", get_largest_sum(&applied));
+
+        let mut controlled = instructions.clone();
+        applied = grid.clone();
+
+        while !controlled.is_empty() {
+            perform_flow_control(&flow_control, &mut controlled, &mut applied);
+        }
+        println!("  │  └─ Part 3: {}", get_largest_sum(&applied));
     }
-    println!("  │  └─ Part 3: {}", get_largest_sum(&applied));
 }
 
 fn get_largest_sum(applied: &[Vec<i64>]) -> i64 {

@@ -1,59 +1,65 @@
+use crate::codyssi::problem::Problem;
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap, HashSet};
 
-pub fn run() {
-    println!("  ├─ Problem 13 - Laestrygonian Guards");
+pub struct Problem13;
 
-    let path = "input/codyssi/journey_to_atlantis/P13.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+impl Problem for Problem13 {
+    fn run(&self) {
+        println!("  ├─ Problem 13 - Laestrygonian Guards");
 
-    let mut nodes: HashMap<String, HashMap<String, u32>> = HashMap::new();
-    input.lines().for_each(|line| {
-        let (path, value) = line.split_once(" | ").unwrap();
-        let (start, end) = path.split_once(" -> ").unwrap();
-        nodes
-            .entry(start.to_string())
-            .or_default()
-            .insert(end.to_string(), value.parse().unwrap());
-    });
+        let path = "input/codyssi/journey_to_atlantis/P13.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    let mut costs = get_paths_for_key("STT".to_string(), &nodes, Some(1));
-    costs.sort_by_key(|cost| Reverse(cost.1));
-    println!(
-        "  │  ├─ Part 1: {}",
-        costs.iter().take(3).map(|p| p.1).product::<u32>()
-    );
+        let mut nodes: HashMap<String, HashMap<String, u32>> = HashMap::new();
+        input.lines().for_each(|line| {
+            let (path, value) = line.split_once(" | ").unwrap();
+            let (start, end) = path.split_once(" -> ").unwrap();
+            nodes
+                .entry(start.to_string())
+                .or_default()
+                .insert(end.to_string(), value.parse().unwrap());
+        });
 
-    let mut path_costs = get_paths_for_key("STT".to_string(), &nodes, None);
-    path_costs.sort_by_key(|cost| Reverse(cost.1));
-    println!(
-        "  │  ├─ Part 2: {}",
-        path_costs.iter().take(3).map(|p| p.1).product::<u32>()
-    );
+        let mut costs = get_paths_for_key("STT".to_string(), &nodes, Some(1));
+        costs.sort_by_key(|cost| Reverse(cost.1));
+        println!(
+            "  │  ├─ Part 1: {}",
+            costs.iter().take(3).map(|p| p.1).product::<u32>()
+        );
 
-    let mut priciest_cycle = 0;
-    for key in nodes.keys() {
-        let ends_in_start = nodes
-            .iter()
-            .filter(|n| n.1.contains_key(key))
-            .map(|n| n.0.clone())
-            .collect::<Vec<String>>();
-        if ends_in_start.is_empty() {
-            continue;
+        let mut path_costs = get_paths_for_key("STT".to_string(), &nodes, None);
+        path_costs.sort_by_key(|cost| Reverse(cost.1));
+        println!(
+            "  │  ├─ Part 2: {}",
+            path_costs.iter().take(3).map(|p| p.1).product::<u32>()
+        );
+
+        let mut priciest_cycle = 0;
+        for key in nodes.keys() {
+            let ends_in_start = nodes
+                .iter()
+                .filter(|n| n.1.contains_key(key))
+                .map(|n| n.0.clone())
+                .collect::<Vec<String>>();
+            if ends_in_start.is_empty() {
+                continue;
+            }
+
+            let paths_for_key = get_paths_for_key(key.to_string(), &nodes, None);
+            if paths_for_key.is_empty() {
+                continue;
+            }
+
+            if let Some((node, cost)) = paths_for_key.iter().find(|&p| ends_in_start.contains(&p.0))
+            {
+                let cost_to_cycle = nodes.get(node).unwrap().get(key).unwrap();
+                priciest_cycle = priciest_cycle.max(*cost + cost_to_cycle);
+            }
         }
 
-        let paths_for_key = get_paths_for_key(key.to_string(), &nodes, None);
-        if paths_for_key.is_empty() {
-            continue;
-        }
-
-        if let Some((node, cost)) = paths_for_key.iter().find(|&p| ends_in_start.contains(&p.0)) {
-            let cost_to_cycle = nodes.get(node).unwrap().get(key).unwrap();
-            priciest_cycle = priciest_cycle.max(*cost + cost_to_cycle);
-        }
+        println!("  │  └─ Part 3: {priciest_cycle}");
     }
-
-    println!("  │  └─ Part 3: {priciest_cycle}");
 }
 
 fn get_paths_for_key(

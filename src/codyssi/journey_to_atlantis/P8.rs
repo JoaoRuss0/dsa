@@ -1,33 +1,40 @@
-pub fn run() {
-    println!("  ├─ Problem 8 - Risky Shortcut");
+use crate::codyssi::problem::Problem;
 
-    let path = "input/codyssi/journey_to_atlantis/P8.txt";
-    let input = std::fs::read_to_string(path).unwrap();
+pub struct Problem8;
 
-    let lines = input.lines().collect::<Vec<&str>>();
+impl Problem for Problem8 {
+    fn run(&self) {
+        println!("  ├─ Problem 8 - Risky Shortcut");
 
-    let composition = |line: &str| -> usize { line.chars().filter(|c| c.is_alphabetic()).count() };
+        let path = "input/codyssi/journey_to_atlantis/P8.txt";
+        let input = std::fs::read_to_string(path).unwrap();
 
-    println!(
-        "  │  ├─ Part 1: {}",
-        lines.iter().map(|&l| composition(l)).sum::<usize>()
-    );
+        let lines = input.lines().collect::<Vec<&str>>();
 
-    println!(
-        "  │  ├─ Part 2: {}",
-        lines
-            .iter()
-            .map(|&l| reduce(l, can_reduce_hyphenated).len())
-            .sum::<usize>()
-    );
+        let composition =
+            |line: &str| -> usize { line.chars().filter(|c| c.is_alphabetic()).count() };
 
-    println!(
-        "  │  └─ Part 3: {}",
-        lines
-            .iter()
-            .map(|&l| reduce(l, can_reduce).len())
-            .sum::<usize>()
-    );
+        println!(
+            "  │  ├─ Part 1: {}",
+            lines.iter().map(|&l| composition(l)).sum::<usize>()
+        );
+
+        println!(
+            "  │  ├─ Part 2: {}",
+            lines
+                .iter()
+                .map(|&l| reduce(l, can_reduce_hyphenated).len())
+                .sum::<usize>()
+        );
+
+        println!(
+            "  │  └─ Part 3: {}",
+            lines
+                .iter()
+                .map(|&l| reduce(l, can_reduce).len())
+                .sum::<usize>()
+        );
+    }
 }
 
 fn can_reduce_hyphenated(c1: char, c2: char) -> bool {
