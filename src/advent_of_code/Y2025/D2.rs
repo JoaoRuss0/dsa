@@ -5,7 +5,8 @@ pub fn run() {
     let input = std::fs::read_to_string(path).unwrap();
 
     let ranges = input
-        .lines().next()
+        .lines()
+        .next()
         .unwrap()
         .split(",")
         .map(Range::from)
@@ -72,7 +73,11 @@ impl Range {
                     }
 
                     match first_chunk {
-                        Some(first_chunk) => if chunk != first_chunk { continue 'chunking },
+                        Some(first_chunk) => {
+                            if chunk != first_chunk {
+                                continue 'chunking;
+                            }
+                        }
                         None => first_chunk = Some(chunk),
                     }
                 }

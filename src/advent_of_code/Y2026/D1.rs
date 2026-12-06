@@ -13,12 +13,24 @@ pub fn run() {
         }
     }
 
-    let ordered : BTreeSet<ValueCount>= counts.into_iter()
+    let ordered: BTreeSet<ValueCount> = counts
+        .into_iter()
         .map(|(value, count)| ValueCount { count, value })
         .collect();
 
-    println!("  │  ├─ Part 1: {}", ordered.iter().rev().take(3).map(|v| v.value).product::<i32>());
-    println!("  │  └─ Part 2: {}", ordered.iter().take(3).map(|v| v.value).product::<i32>());
+    println!(
+        "  │  ├─ Part 1: {}",
+        ordered
+            .iter()
+            .rev()
+            .take(3)
+            .map(|v| v.value)
+            .product::<i32>()
+    );
+    println!(
+        "  │  └─ Part 2: {}",
+        ordered.iter().take(3).map(|v| v.value).product::<i32>()
+    );
 }
 
 #[derive(Eq, PartialEq, Ord, PartialOrd)]

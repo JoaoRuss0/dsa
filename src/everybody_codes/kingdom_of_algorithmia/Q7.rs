@@ -155,10 +155,7 @@ fn run_track(track: &[char], plan: &[char], power: &mut usize, pos: &mut usize) 
 
         match action {
             '+' => *power += 1,
-            '-'
-                if *power > 0 => {
-                    *power -= 1
-                }
+            '-' if *power > 0 => *power -= 1,
             _ => (),
         };
         sum += *power;

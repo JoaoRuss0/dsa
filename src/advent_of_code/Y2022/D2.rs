@@ -4,30 +4,39 @@ pub fn run() {
     let path = "input/advent_of_code/Y2022/D2.txt";
     let input = std::fs::read_to_string(path).unwrap();
 
-    println!("  │  ├─ Part 1: {}", input.lines()
-        .map(|l| {
-            let (player2, me) = l.split_once(' ')
-                .map(|(a, b)| (Shape::from(a), Shape::from(b)))
-                .unwrap();
-            me.score() + me.outcome(&player2).score()
-        })
-        .sum::<u32>());
+    println!(
+        "  │  ├─ Part 1: {}",
+        input
+            .lines()
+            .map(|l| {
+                let (player2, me) = l
+                    .split_once(' ')
+                    .map(|(a, b)| (Shape::from(a), Shape::from(b)))
+                    .unwrap();
+                me.score() + me.outcome(&player2).score()
+            })
+            .sum::<u32>()
+    );
 
-    println!("  │  └─ Part 2: {}", input.lines()
-        .map(|l| {
-            let (play, outcome) = l.split_once(' ')
-                .map(|(a, b)| (Shape::from(a), Outcome::from(b)))
-                .unwrap();
+    println!(
+        "  │  └─ Part 2: {}",
+        input
+            .lines()
+            .map(|l| {
+                let (play, outcome) = l
+                    .split_once(' ')
+                    .map(|(a, b)| (Shape::from(a), Outcome::from(b)))
+                    .unwrap();
 
-            let play_score = match outcome {
-                Outcome::Won => play.loses_to().score(),
-                Outcome::Lost => play.beats().score(),
-                Outcome::Tied => play.score()
-            };
+                let play_score = match outcome {
+                    Outcome::Won => play.loses_to().score(),
+                    Outcome::Lost => play.beats().score(),
+                    Outcome::Tied => play.score(),
+                };
 
-            play_score + outcome.score()
-        })
-        .sum::<u32>()
+                play_score + outcome.score()
+            })
+            .sum::<u32>()
     );
 }
 
@@ -35,18 +44,16 @@ pub fn run() {
 enum Shape {
     Rock,
     Paper,
-    Scissors
+    Scissors,
 }
-
 
 impl From<&str> for Shape {
     fn from(value: &str) -> Self {
-
         match value {
             "A" | "X" => Shape::Rock,
             "B" | "Y" => Shape::Paper,
             "C" | "Z" => Shape::Scissors,
-            _ => panic!("Unknown value: {}", value)
+            _ => panic!("Unknown value: {}", value),
         }
     }
 }
@@ -54,7 +61,7 @@ impl From<&str> for Shape {
 enum Outcome {
     Won,
     Lost,
-    Tied
+    Tied,
 }
 
 impl From<&str> for Outcome {
@@ -63,24 +70,22 @@ impl From<&str> for Outcome {
             "X" => Outcome::Lost,
             "Y" => Outcome::Tied,
             "Z" => Outcome::Won,
-            _ => panic!("Unknown value: {}", value)
+            _ => panic!("Unknown value: {}", value),
         }
     }
 }
 
 impl Outcome {
-
     fn score(&self) -> u32 {
         match self {
             Outcome::Won => 6,
             Outcome::Lost => 0,
-            Outcome::Tied => 3
+            Outcome::Tied => 3,
         }
     }
 }
 
 impl Shape {
-
     fn score(&self) -> u32 {
         match self {
             Shape::Rock => 1,

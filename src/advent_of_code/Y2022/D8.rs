@@ -4,11 +4,13 @@ pub fn run() {
     let path = "input/advent_of_code/Y2022/D8.txt";
     let input = std::fs::read_to_string(path).unwrap();
 
-    let forest = input.lines()
-        .map(|l|
+    let forest = input
+        .lines()
+        .map(|l| {
             l.chars()
                 .map(|c| c.to_digit(10).unwrap() as i32)
-                .collect::<Vec<i32>>())
+                .collect::<Vec<i32>>()
+        })
         .collect::<Vec<Vec<i32>>>();
 
     println!("  │  ├─ Part 1: {}", sweep(&forest));
@@ -16,7 +18,6 @@ pub fn run() {
 }
 
 fn sweep(forest: &[Vec<i32>]) -> usize {
-
     let height = forest.len();
     let width = forest[0].len();
 

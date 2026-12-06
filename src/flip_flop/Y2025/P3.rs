@@ -82,8 +82,6 @@ struct Rgb {
 
 impl Rgb {
     fn new(r: &str, g: &str, b: &str) -> Self {
-        
-
         let category: Category = if r == g || r == b || g == b {
             Category::Special
         } else if r > g && r > b {
