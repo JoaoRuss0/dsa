@@ -56,10 +56,10 @@ impl ${Kind} for ${Kind}${NUMBER} {
 }
 ```
 
-File name:
+File name (RustRover builds it before `DIR_PATH` is set, so the letter comes from the title):
 
 ```velocity
-${DIR_PATH.replaceFirst('^.*/(.)[^/]*$', '$1').toUpperCase()}${TITLE.replaceFirst('.*Prologue.*', '1').replaceFirst('^[^0-9]*([0-9]+).*$', '$1')}
+${TITLE.replaceFirst('.*Codyssi.*', 'P').replaceFirst('^[^A-Za-z]*([A-Za-z]).*$', '$1').toUpperCase()}${TITLE.replaceFirst('.*Prologue.*', '1').replaceFirst('^[^0-9]*([0-9]+).*$', '$1')}
 ```
 
 Create the file in a group's `days`, `problems`, `quests` or `puzzles` folder and paste the title from the website. Codyssi titles have no number, so put it in front: `3 Codyssi - Compass Calibration!`.
