@@ -10,3 +10,4 @@ mod Y2023;
 mod Y2024;
 mod Y2025;
 pub mod run;
+mod Y2026;

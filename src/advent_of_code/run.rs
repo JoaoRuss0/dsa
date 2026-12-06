@@ -1,4 +1,4 @@
-use crate::advent_of_code::{Y2022};
+use crate::advent_of_code::{Y2022, Y2026};
 
 pub fn execute() {
     // println!("Year 2015");
@@ -27,15 +27,15 @@ pub fn execute() {
     // println!("Year 2021");
     // Y2021::D1::run();
 
-    println!("Year 2022");
-    Y2022::D1::run();
-    Y2022::D2::run();
-    Y2022::D3::run();
-    Y2022::D4::run();
-    Y2022::D5::run();
-    Y2022::D6::run();
-    Y2022::D7::run();
-    Y2022::D8::run();
+    // println!("Year 2022");
+    // Y2022::D1::run();
+    // Y2022::D2::run();
+    // Y2022::D3::run();
+    // Y2022::D4::run();
+    // Y2022::D5::run();
+    // Y2022::D6::run();
+    // Y2022::D7::run();
+    // Y2022::D8::run();
 
     // println!("Year 2023");
     // Y2023::D1::run();
@@ -60,4 +60,7 @@ pub fn execute() {
     // Y2025::D9::run();
     // Y2025::D10::run();
     // Y2025::D11::run();
+
+    println!("Year 2026");
+    Y2026::D1::run();
 }
