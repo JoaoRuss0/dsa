@@ -8,10 +8,10 @@ mod flip_flop;
 mod leetcode;
 mod website;
 
-use crate::advent_of_code::run::AdventOfCode;
-use crate::codyssi::run::Codyssi;
-use crate::everybody_codes::run::EverybodyCodes;
-use crate::flip_flop::run::FlipFlop;
+use crate::advent_of_code::site::AdventOfCode;
+use crate::codyssi::site::Codyssi;
+use crate::everybody_codes::site::EverybodyCodes;
+use crate::flip_flop::site::FlipFlop;
 use crate::website::Website;
 
 fn main() {

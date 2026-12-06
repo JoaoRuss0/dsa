@@ -6,8 +6,8 @@ pub struct EverybodyCodes;
 impl Website for EverybodyCodes {
     fn execute(&self) {
         let events = [
-            // kingdom_of_algorithmia::EVENT,
-            echoes_of_enigmatus::EVENT,
+            // kingdom_of_algorithmia::event::EVENT,
+            echoes_of_enigmatus::event::EVENT,
         ];
 
         events.iter().for_each(|event| event.execute());

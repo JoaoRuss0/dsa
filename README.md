@@ -45,4 +45,4 @@ impl Day for Day${DAY_OF_PROBLEM} {
 }
 ```
 
-Then add `mod Dn;` and `&Dn::Dayn` to the year's `mod.rs`.
+Then add `mod Dn;` to the year's `mod.rs` and `&Dn::Dayn` to its `year.rs`.
