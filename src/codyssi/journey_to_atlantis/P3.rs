@@ -5,7 +5,7 @@ pub struct Problem3;
 
 impl Problem for Problem3 {
     fn run(&self) {
-        println!("  ├─ Problem 3 - Supplies in Surplus");
+        println!("  │  ├─ Problem 3 - Supplies in Surplus");
 
         let path = "input/codyssi/journey_to_atlantis/P3.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -27,7 +27,7 @@ impl Problem for Problem3 {
             .map(|r| get_range(r).len() as i64)
             .sum::<i64>();
 
-        println!("  │  ├─ Part 1: {count}");
+        println!("  │  │  ├─  Part 1: {count}");
 
         let pile_count = piles
             .clone()
@@ -39,7 +39,7 @@ impl Problem for Problem3 {
             })
             .sum::<i64>();
 
-        println!("  │  ├─ Part 2: {pile_count}");
+        println!("  │  │  ├─  Part 2: {pile_count}");
 
         let adjacent_piles_count = piles
             .clone()
@@ -54,6 +54,6 @@ impl Problem for Problem3 {
             .max()
             .unwrap();
 
-        println!("  │  └─ Part 3: {adjacent_piles_count}");
+        println!("  │  │  └─  Part 3: {adjacent_piles_count}");
     }
 }

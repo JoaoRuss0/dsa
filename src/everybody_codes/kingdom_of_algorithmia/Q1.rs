@@ -4,13 +4,13 @@ pub struct Quest1;
 
 impl Quest for Quest1 {
     fn run(&self) {
-        println!("  ├─ Quest 1 - The Battle for the Farmlands");
+        println!("  │  ├─ Quest 1 - The Battle for the Farmlands");
 
         let mut path = "input/everybody_codes/kingdom_of_algorithmia/Q1/P1.txt";
         let mut input = std::fs::read_to_string(path).unwrap();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             input.chars().map(get_enemy_potion_cost).sum::<u64>()
         );
 
@@ -18,7 +18,7 @@ impl Quest for Quest1 {
         input = std::fs::read_to_string(path).unwrap();
 
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             input
                 .chars()
                 .collect::<Vec<char>>()
@@ -31,7 +31,7 @@ impl Quest for Quest1 {
         input = std::fs::read_to_string(path).unwrap();
 
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             input
                 .chars()
                 .collect::<Vec<char>>()

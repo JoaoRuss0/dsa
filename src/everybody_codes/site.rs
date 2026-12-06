@@ -10,6 +10,7 @@ impl Website for EverybodyCodes {
             echoes_of_enigmatus::event::EVENT,
         ];
 
+        println!("Everybody Codes");
         events.iter().for_each(|event| event.execute());
     }
 }

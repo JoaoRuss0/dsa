@@ -5,7 +5,7 @@ pub struct Day8;
 
 impl Day for Day8 {
     fn run(&self) {
-        println!("  ├─ Day 8 - Playground");
+        println!("  │  ├─ Day 8 - Playground");
 
         let path = "input/advent_of_code/Y2025/D8.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -128,8 +128,8 @@ impl Day for Day8 {
             }
         }
 
-        println!("  │  ├─ Part 1: {}", circuit_product);
-        println!("  │  └─ Part 2: {}", last_two);
+        println!("  │  │  ├─  Part 1: {}", circuit_product);
+        println!("  │  │  └─  Part 2: {}", last_two);
     }
 }
 

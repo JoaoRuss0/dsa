@@ -5,7 +5,7 @@ pub struct Day5;
 
 impl Day for Day5 {
     fn run(&self) {
-        println!("  ├─ Day 5 - Print Queue");
+        println!("  │  ├─ Day 5 - Print Queue");
 
         let path = "input/advent_of_code/Y2024/D5.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -35,14 +35,14 @@ impl Day for Day5 {
             .into_iter()
             .partition(|u| correctly_ordered(u, &rules));
 
-        println!("  │  ├─ Part 1: {}", middles(correct));
+        println!("  │  │  ├─  Part 1: {}", middles(correct));
 
         let corrected = incorrect
             .iter()
             .map(|u| order(u.to_vec(), &rules))
             .collect();
 
-        println!("  │  └─ Part 2: {}", middles(corrected));
+        println!("  │  │  └─  Part 2: {}", middles(corrected));
     }
 }
 

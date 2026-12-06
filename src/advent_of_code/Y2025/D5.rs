@@ -4,7 +4,7 @@ pub struct Day5;
 
 impl Day for Day5 {
     fn run(&self) {
-        println!("  ├─ Day 5 - Cafeteria");
+        println!("  │  ├─ Day 5 - Cafeteria");
 
         let path = "input/advent_of_code/Y2025/D5.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -45,9 +45,9 @@ impl Day for Day5 {
             }
         }
 
-        println!("  │  ├─ Part 1: {}", fresh);
+        println!("  │  │  ├─  Part 1: {}", fresh);
         println!(
-            "  │  └─ Part 2: {}",
+            "  │  │  └─  Part 2: {}",
             ranges.iter().map(|r| r.max - r.min + 1).sum::<usize>()
         );
     }

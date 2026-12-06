@@ -6,7 +6,7 @@ pub struct Day1;
 
 impl Day for Day1 {
     fn run(&self) {
-        println!("  ├─ Day 1 - No Time for a Taxicab");
+        println!("  │  ├─ Day 1 - No Time for a Taxicab");
 
         let path = "input/advent_of_code/Y2016/D1.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -35,9 +35,12 @@ impl Day for Day1 {
             });
         }
 
-        println!("  │  ├─ Part 1: {}", p.pos.x.abs() + p.pos.y.abs());
+        println!("  │  │  ├─  Part 1: {}", p.pos.x.abs() + p.pos.y.abs());
         let unwrapped = twice.unwrap();
-        println!("  │  └─ Part 2: {}", unwrapped.x.abs() + unwrapped.y.abs());
+        println!(
+            "  │  │  └─  Part 2: {}",
+            unwrapped.x.abs() + unwrapped.y.abs()
+        );
     }
 }
 

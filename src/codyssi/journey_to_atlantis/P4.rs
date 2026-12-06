@@ -4,7 +4,7 @@ pub struct Problem4;
 
 impl Problem for Problem4 {
     fn run(&self) {
-        println!("  ├─ Problem 4 - Aeolian Transmissions");
+        println!("  │  ├─ Problem 4 - Aeolian Transmissions");
 
         let path = "input/codyssi/journey_to_atlantis/P4.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -21,7 +21,7 @@ impl Problem for Problem4 {
             |message: String| -> u64 { message.chars().map(get_char_size).sum::<u64>() };
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             input
                 .lines()
                 .map(|l| get_message_size(l.to_string()))
@@ -43,7 +43,7 @@ impl Problem for Problem4 {
         };
 
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             input
                 .lines()
                 .map(compress)
@@ -74,7 +74,7 @@ impl Problem for Problem4 {
         };
 
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             input
                 .lines()
                 .map(compress_losslessly)

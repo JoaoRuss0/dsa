@@ -6,7 +6,7 @@ pub struct Day6;
 
 impl Day for Day6 {
     fn run(&self) {
-        println!("  ├─ Day 6 - Guard Gallivant");
+        println!("  │  ├─ Day 6 - Guard Gallivant");
 
         let path = "input/advent_of_code/Y2024/D6.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -16,10 +16,10 @@ impl Day for Day6 {
         let (poses, _) = walk(start, &grid);
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             poses.iter().map(|p| p.p).collect::<HashSet<Point>>().len()
         );
-        println!("  │  └─ Part 2: {}", loops(poses, &mut grid));
+        println!("  │  │  └─  Part 2: {}", loops(poses, &mut grid));
     }
 }
 

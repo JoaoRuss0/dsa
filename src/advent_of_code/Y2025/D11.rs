@@ -5,7 +5,7 @@ pub struct Day11;
 
 impl Day for Day11 {
     fn run(&self) {
-        println!("  ├─ Day 11 - Reactor");
+        println!("  │  ├─ Day 11 - Reactor");
 
         let path = "input/advent_of_code/Y2025/D11.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -23,9 +23,9 @@ impl Day for Day11 {
             })
             .collect::<HashMap<String, Vec<String>>>();
 
-        println!("  │  ├─ Part 1: {}", dfs("you", "out", &racks));
+        println!("  │  │  ├─  Part 1: {}", dfs("you", "out", &racks));
         println!(
-            "  │  └─ Part 2: {}",
+            "  │  │  └─  Part 2: {}",
             dfs_visit("svr", "out", &racks, &["dac", "fft"])
         );
     }

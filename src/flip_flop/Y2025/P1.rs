@@ -4,7 +4,7 @@ pub struct Puzzle1;
 
 impl Puzzle for Puzzle1 {
     fn run(&self) {
-        println!("  ├─ Prologue: Dream Vacation");
+        println!("  │  ├─ Prologue: Dream Vacation");
 
         let path = "input/flip_flop/Y2025/P1.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -15,12 +15,12 @@ impl Puzzle for Puzzle1 {
             .collect();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             ba_na_ne_s.iter().map(|(score, _)| score).sum::<usize>()
         );
 
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             ba_na_ne_s
                 .iter()
                 .filter(|(score, _)| score.is_multiple_of(2))
@@ -29,7 +29,7 @@ impl Puzzle for Puzzle1 {
         );
 
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             ba_na_ne_s
                 .iter()
                 .filter(|(score, _)| score.is_multiple_of(2))

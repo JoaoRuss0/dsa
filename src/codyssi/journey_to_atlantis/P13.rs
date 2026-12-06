@@ -6,7 +6,7 @@ pub struct Problem13;
 
 impl Problem for Problem13 {
     fn run(&self) {
-        println!("  ├─ Problem 13 - Laestrygonian Guards");
+        println!("  │  ├─ Problem 13 - Laestrygonian Guards");
 
         let path = "input/codyssi/journey_to_atlantis/P13.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -24,14 +24,14 @@ impl Problem for Problem13 {
         let mut costs = get_paths_for_key("STT".to_string(), &nodes, Some(1));
         costs.sort_by_key(|cost| Reverse(cost.1));
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             costs.iter().take(3).map(|p| p.1).product::<u32>()
         );
 
         let mut path_costs = get_paths_for_key("STT".to_string(), &nodes, None);
         path_costs.sort_by_key(|cost| Reverse(cost.1));
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             path_costs.iter().take(3).map(|p| p.1).product::<u32>()
         );
 
@@ -58,7 +58,7 @@ impl Problem for Problem13 {
             }
         }
 
-        println!("  │  └─ Part 3: {priciest_cycle}");
+        println!("  │  │  └─  Part 3: {priciest_cycle}");
     }
 }
 

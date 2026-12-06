@@ -11,7 +11,7 @@ impl Year {
     }
 
     pub fn execute(&self) {
-        println!("Year {}", self.number);
+        println!("  ├─ Year {}", self.number);
         self.days.iter().for_each(|day| day.run());
     }
 }

@@ -5,7 +5,7 @@ pub struct Puzzle2;
 
 impl Puzzle for Puzzle2 {
     fn run(&self) {
-        println!("  ├─ Puzzle 2: Rollercoaster Heights");
+        println!("  │  ├─ Puzzle 2: Rollercoaster Heights");
 
         let path = "input/flip_flop/Y2025/P2.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -14,15 +14,15 @@ impl Puzzle for Puzzle2 {
         let peaks = calculate_peaks(movements);
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             peaks.iter().map(|p| p.0).max().unwrap()
         );
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             peaks.iter().map(|p| p.1).max().unwrap()
         );
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             peaks.iter().map(|p| p.2).max().unwrap()
         );
     }

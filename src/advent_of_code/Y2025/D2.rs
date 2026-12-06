@@ -4,7 +4,7 @@ pub struct Day2;
 
 impl Day for Day2 {
     fn run(&self) {
-        println!("  ├─ Day 2 - Secret Entrance");
+        println!("  │  ├─ Day 2 - Secret Entrance");
 
         let path = "input/advent_of_code/Y2025/D2.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -23,7 +23,7 @@ impl Day for Day2 {
             .collect::<Vec<InvalidInRange>>();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             invalid
                 .iter()
                 .filter(|i| i.twice)
@@ -31,7 +31,7 @@ impl Day for Day2 {
                 .sum::<usize>()
         );
         println!(
-            "  │  └─ Part 2: {}",
+            "  │  │  └─  Part 2: {}",
             invalid.iter().map(|i| i.number).sum::<usize>()
         );
     }

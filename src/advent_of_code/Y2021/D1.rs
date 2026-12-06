@@ -4,7 +4,7 @@ pub struct Day1;
 
 impl Day for Day1 {
     fn run(&self) {
-        println!("  ├─ Day 1 - Sonar Sweep");
+        println!("  │  ├─ Day 1 - Sonar Sweep");
 
         let path = "input/advent_of_code/Y2021/D1.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -21,7 +21,7 @@ impl Day for Day1 {
             }
         }
 
-        println!("  │  ├─ Part 1: {increases}");
+        println!("  │  │  ├─  Part 1: {increases}");
 
         increases = 0;
         let mut last = depths[0] + depths[1] + depths[2];
@@ -33,6 +33,6 @@ impl Day for Day1 {
             last = sum;
         }
 
-        println!("  │  └─ Part 2: {increases}");
+        println!("  │  │  └─  Part 2: {increases}");
     }
 }

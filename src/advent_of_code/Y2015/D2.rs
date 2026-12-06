@@ -4,7 +4,7 @@ pub struct Day2;
 
 impl Day for Day2 {
     fn run(&self) {
-        println!("  ├─ Day 2 - I Was Told There Would Be No Math");
+        println!("  │  ├─ Day 2 - I Was Told There Would Be No Math");
 
         let path = "input/advent_of_code/Y2015/D2.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -47,7 +47,7 @@ impl Day for Day2 {
             bow_len += volume(dimensions) + side_perimeter(smallest_dims);
         });
 
-        println!("  │  ├─ Part 1: {wrap_area}");
-        println!("  │  └─ Part 2: {bow_len}");
+        println!("  │  │  ├─  Part 1: {wrap_area}");
+        println!("  │  │  └─  Part 2: {bow_len}");
     }
 }

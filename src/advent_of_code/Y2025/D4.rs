@@ -5,7 +5,7 @@ pub struct Day4;
 
 impl Day for Day4 {
     fn run(&self) {
-        println!("  ├─ Day 4 - Printing Department");
+        println!("  │  ├─ Day 4 - Printing Department");
 
         let path = "input/advent_of_code/Y2025/D4.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -14,8 +14,8 @@ impl Day for Day4 {
 
         let first_removal = grid.remove_accessible_rolls();
 
-        println!("  │  ├─ Part 1: {}", first_removal);
-        println!("  │  └─ Part 2: {}", first_removal + grid.clean());
+        println!("  │  │  ├─  Part 1: {}", first_removal);
+        println!("  │  │  └─  Part 2: {}", first_removal + grid.clean());
     }
 }
 

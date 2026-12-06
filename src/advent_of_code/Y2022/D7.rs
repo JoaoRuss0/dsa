@@ -6,7 +6,7 @@ pub struct Day7;
 
 impl Day for Day7 {
     fn run(&self) {
-        println!("  ├─ Day 7: No Space Left On Device");
+        println!("  │  ├─ Day 7: No Space Left On Device");
 
         let path = "input/advent_of_code/Y2022/D7.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -71,7 +71,7 @@ impl Day for Day7 {
 
         let mut dir_sizes = HashMap::new();
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             directories
                 .keys()
                 .map(|k| calculate_directory_size(k, &directories, &mut dir_sizes))
@@ -83,7 +83,7 @@ impl Day for Day7 {
         let free = 70000000 - occupied;
         let needed = 30000000 - free;
         println!(
-            "  │  └─ Part 2: {}",
+            "  │  │  └─  Part 2: {}",
             dir_sizes
                 .values()
                 .filter(|&&size| size > needed)

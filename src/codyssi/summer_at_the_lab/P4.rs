@@ -5,7 +5,7 @@ pub struct Problem4;
 
 impl Problem for Problem4 {
     fn run(&self) {
-        println!("  └─ Problem 4 - Traversing the Country");
+        println!("  └─  Problem 4 - Traversing the Country");
 
         let path = "input/codyssi/summer_at_the_lab/P4.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -58,6 +58,6 @@ impl Problem for Problem4 {
             }
         }
 
-        println!("     └─ Part 3: {time}");
+        println!("     └─  Part 3: {time}");
     }
 }

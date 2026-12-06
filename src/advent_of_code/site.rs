@@ -20,6 +20,7 @@ impl Website for AdventOfCode {
             Y2026::year::YEAR,
         ];
 
+        println!("Advent of Code");
         years.iter().for_each(|year| year.execute());
     }
 }

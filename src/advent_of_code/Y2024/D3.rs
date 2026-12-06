@@ -5,18 +5,18 @@ pub struct Day3;
 
 impl Day for Day3 {
     fn run(&self) {
-        println!("  ├─ Day 3 - Mull It Over");
+        println!("  │  ├─ Day 3 - Mull It Over");
 
         let path = "input/advent_of_code/Y2024/D3.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             parse(&input).iter().map(|(m, n)| m * n).sum::<u32>()
         );
 
         println!(
-            "  │  └─ Part 2: {}",
+            "  │  └─  Part 2: {}",
             parse_enabled(&input)
                 .iter()
                 .map(|(m, n)| m * n)

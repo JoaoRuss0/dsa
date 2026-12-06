@@ -8,7 +8,7 @@ pub struct Quest2;
 
 impl Quest for Quest2 {
     fn run(&self) {
-        println!("  ├─ Quest 2 - Tangles Trees");
+        println!("  │  ├─ Quest 2 - Tangles Trees");
 
         let mut path = "input/everybody_codes/echoes_of_enigmatus/Q2/P1.txt";
         let mut input = std::fs::read_to_string(path).unwrap();
@@ -17,7 +17,7 @@ impl Quest for Quest2 {
         let (left, right) = apply_commands(&commands);
 
         println!(
-            "  │  ├─ Part 1: {}{}",
+            "  │  │  ├─  Part 1: {}{}",
             left.borrow().largest_level(),
             right.borrow().largest_level()
         );
@@ -29,14 +29,14 @@ impl Quest for Quest2 {
         let (left, right) = apply_commands(&commands);
 
         println!(
-            "  │  ├─ Part 2: {}{}",
+            "  │  │  ├─  Part 2: {}{}",
             left.borrow().largest_level(),
             right.borrow().largest_level()
         );
 
         //path = "input/everybody_codes/echoes_of_enigmatus/Q2/P3.txt";
         //input = std::fs::read_to_string(path).unwrap();
-        //println!("  │  └─ Part 3: {}", );
+        //println!("  │  │  └─  Part 3: {}", );
     }
 }
 

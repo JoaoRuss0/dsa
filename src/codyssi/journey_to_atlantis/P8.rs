@@ -4,7 +4,7 @@ pub struct Problem8;
 
 impl Problem for Problem8 {
     fn run(&self) {
-        println!("  ├─ Problem 8 - Risky Shortcut");
+        println!("  │  ├─ Problem 8 - Risky Shortcut");
 
         let path = "input/codyssi/journey_to_atlantis/P8.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -15,12 +15,12 @@ impl Problem for Problem8 {
             |line: &str| -> usize { line.chars().filter(|c| c.is_alphabetic()).count() };
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             lines.iter().map(|&l| composition(l)).sum::<usize>()
         );
 
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             lines
                 .iter()
                 .map(|&l| reduce(l, can_reduce_hyphenated).len())
@@ -28,7 +28,7 @@ impl Problem for Problem8 {
         );
 
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             lines
                 .iter()
                 .map(|&l| reduce(l, can_reduce).len())

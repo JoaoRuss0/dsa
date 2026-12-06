@@ -11,7 +11,7 @@ impl Challenge {
     }
 
     pub fn execute(&self) {
-        println!("{}", self.name);
+        println!("  ├─ {}", self.name);
         self.problems.iter().for_each(|problem| problem.run());
     }
 }

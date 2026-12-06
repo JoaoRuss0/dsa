@@ -5,7 +5,7 @@ pub struct Day1;
 
 impl Day for Day1 {
     fn run(&self) {
-        println!("  ├─ Day 1 - Report Repair");
+        println!("  │  ├─ Day 1 - Report Repair");
 
         let path = "input/advent_of_code/Y2020/D1.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -26,7 +26,7 @@ impl Day for Day1 {
             seen.insert(e);
         }
 
-        println!("  │  ├─ Part 1: {}", mul.unwrap());
+        println!("  │  │  ├─  Part 1: {}", mul.unwrap());
 
         let mut map: HashMap<u32, u32> = HashMap::new();
         let mut res = None;
@@ -46,6 +46,6 @@ impl Day for Day1 {
             }
         }
 
-        println!("  │  └─ Part 2: {}", res.unwrap());
+        println!("  │  │  └─  Part 2: {}", res.unwrap());
     }
 }

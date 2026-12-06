@@ -4,7 +4,7 @@ pub struct Day3;
 
 impl Day for Day3 {
     fn run(&self) {
-        println!("  ├─ Day 3 - Rucksack Reorganization");
+        println!("  │  ├─ Day 3 - Rucksack Reorganization");
 
         let path = "input/advent_of_code/Y2022/D3.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -53,7 +53,7 @@ impl Day for Day3 {
             })
             .sum::<usize>();
 
-        println!("  │  ├─ Part 1: {}", priorities);
-        //println!("  │  └─ Part 2: {}", );
+        println!("  │  │  ├─  Part 1: {}", priorities);
+        //println!("  │  │  └─  Part 2: {}", );
     }
 }

@@ -5,7 +5,7 @@ pub struct Day3;
 
 impl Day for Day3 {
     fn run(&self) {
-        println!("  ├─ Day 3 - Perfectly Spherical Houses in a Vacuum");
+        println!("  │  ├─ Day 3 - Perfectly Spherical Houses in a Vacuum");
 
         let path = "input/advent_of_code/Y2015/D3.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -19,7 +19,7 @@ impl Day for Day3 {
             delivered.insert(santa);
         }
 
-        println!("  │  ├─ Part 1: {}", delivered.len());
+        println!("  │  │  ├─  Part 1: {}", delivered.len());
 
         santa.0 = 0;
         santa.1 = 0;
@@ -41,7 +41,7 @@ impl Day for Day3 {
             }
         }
 
-        println!("  │  └─ Part 2: {}", delivered.len());
+        println!("  │  │  └─  Part 2: {}", delivered.len());
     }
 }
 

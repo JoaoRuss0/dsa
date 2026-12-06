@@ -34,13 +34,13 @@ pub struct Day${DAY_OF_PROBLEM};
 
 impl Day for Day${DAY_OF_PROBLEM} {
     fn run(&self) {
-        println!("  ├─ Day ${DAY_OF_PROBLEM} - ${NAME_OF_PROBLEM}");
+        println!("    ├─ Day ${DAY_OF_PROBLEM} - ${NAME_OF_PROBLEM}");
 
         let path = "input/$grandparent/$parent/D${DAY_OF_PROBLEM}.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
-        println!("  │  ├─ Part 1: {}", );
-        //println!("  │  └─ Part 2: {}", );
+        println!("  │  │  ├─  Part 1: {}", );
+        //println!("  │  │  └─  Part 2: {}", );
     }
 }
 ```

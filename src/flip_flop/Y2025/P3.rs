@@ -7,7 +7,7 @@ pub struct Puzzle3;
 
 impl Puzzle for Puzzle3 {
     fn run(&self) {
-        println!("  ├─ Puzzle 3: Bush Salesman");
+        println!("  │  ├─ Puzzle 3: Bush Salesman");
 
         let path = "input/flip_flop/Y2025/P3.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -26,7 +26,7 @@ impl Puzzle for Puzzle3 {
         });
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             counts
                 .into_iter()
                 .max_by_key(|(_, count)| *count)
@@ -35,7 +35,7 @@ impl Puzzle for Puzzle3 {
         );
 
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             bushes
                 .iter()
                 .filter(|b| b.category == Category::Green)
@@ -43,7 +43,7 @@ impl Puzzle for Puzzle3 {
         );
 
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             bushes
                 .iter()
                 .map(|b| b.category.pointers() as u64)

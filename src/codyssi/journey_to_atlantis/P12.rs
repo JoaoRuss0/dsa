@@ -4,7 +4,7 @@ pub struct Problem12;
 
 impl Problem for Problem12 {
     fn run(&self) {
-        println!("  ├─ Problem 12 - Challenging the Whirlpool");
+        println!("  │  ├─ Problem 12 - Challenging the Whirlpool");
 
         let path = "input/codyssi/journey_to_atlantis/P12.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -33,12 +33,12 @@ impl Problem for Problem12 {
         let mut applied = grid.clone();
         apply_instructions(&mut applied, &instructions);
 
-        println!("  │  ├─ Part 1: {}", get_largest_sum(&applied));
+        println!("  │  │  ├─  Part 1: {}", get_largest_sum(&applied));
 
         let mut controlled = instructions.clone();
         applied = grid.clone();
         perform_flow_control(&flow_control, &mut controlled, &mut applied);
-        println!("  │  ├─ Part 2: {}", get_largest_sum(&applied));
+        println!("  │  │  ├─  Part 2: {}", get_largest_sum(&applied));
 
         let mut controlled = instructions.clone();
         applied = grid.clone();
@@ -46,7 +46,7 @@ impl Problem for Problem12 {
         while !controlled.is_empty() {
             perform_flow_control(&flow_control, &mut controlled, &mut applied);
         }
-        println!("  │  └─ Part 3: {}", get_largest_sum(&applied));
+        println!("  │  │  └─  Part 3: {}", get_largest_sum(&applied));
     }
 }
 

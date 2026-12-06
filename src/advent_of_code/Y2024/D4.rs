@@ -4,15 +4,15 @@ pub struct Day4;
 
 impl Day for Day4 {
     fn run(&self) {
-        println!("  ├─ Day 4 - Ceres Search");
+        println!("  │  ├─ Day 4 - Ceres Search");
 
         let path = "input/advent_of_code/Y2024/D4.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
         let grid = Grid::parse(&input);
 
-        println!("  │  ├─ Part 1: {}", grid.matches("XMAS"));
-        println!("  │  └─ Part 2: {}", grid.cross_matches("MAS"));
+        println!("  │  │  ├─  Part 1: {}", grid.matches("XMAS"));
+        println!("  │  │  └─  Part 2: {}", grid.cross_matches("MAS"));
     }
 }
 

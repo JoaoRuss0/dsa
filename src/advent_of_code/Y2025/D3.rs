@@ -4,7 +4,7 @@ pub struct Day3;
 
 impl Day for Day3 {
     fn run(&self) {
-        println!("  ├─ Day 3 - Secret Entrance");
+        println!("  │  ├─ Day 3 - Secret Entrance");
 
         let path = "input/advent_of_code/Y2025/D3.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -19,14 +19,14 @@ impl Day for Day3 {
             .collect::<Vec<Vec<u8>>>();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             banks
                 .iter()
                 .map(|b| calculate_max_joltage(b, 2))
                 .sum::<usize>()
         );
         println!(
-            "  │  └─ Part 2: {}",
+            "  │  │  └─  Part 2: {}",
             banks
                 .iter()
                 .map(|b| { calculate_max_joltage(b, 12) })

@@ -4,7 +4,7 @@ pub struct Day1;
 
 impl Day for Day1 {
     fn run(&self) {
-        println!("  ├─ Day 1 - Trebuchet?!");
+        println!("  │  ├─ Day 1 - Trebuchet?!");
 
         let path = "input/advent_of_code/Y2023/D1.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -13,10 +13,10 @@ impl Day for Day1 {
             .lines()
             .map(|l| calibrate(l, convert_digit))
             .sum::<u32>();
-        println!("  │  ├─ Part 1: {sum}");
+        println!("  │  │  ├─  Part 1: {sum}");
 
         sum = input.lines().map(|l| calibrate(l, convert)).sum::<u32>();
-        println!("  │  └─ Part 2: {sum}");
+        println!("  │  │  └─  Part 2: {sum}");
     }
 }
 

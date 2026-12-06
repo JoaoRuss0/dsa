@@ -6,7 +6,7 @@ pub struct Day6;
 
 impl Day for Day6 {
     fn run(&self) {
-        println!("  ├─ Day 6 - Tuning Trouble");
+        println!("  │  ├─ Day 6 - Tuning Trouble");
 
         let path = "input/advent_of_code/Y2022/D6.txt";
         let input = std::fs::read_to_string(path)
@@ -14,8 +14,8 @@ impl Day for Day6 {
             .chars()
             .collect::<Vec<char>>();
 
-        println!("  │  ├─ Part 1: {:?}", find_marker(&input, 4));
-        println!("  │  └─ Part 2: {:?}", find_marker(&input, 14));
+        println!("  │  │  ├─  Part 1: {:?}", find_marker(&input, 4));
+        println!("  │  │  └─  Part 2: {:?}", find_marker(&input, 14));
     }
 }
 

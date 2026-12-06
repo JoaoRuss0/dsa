@@ -4,7 +4,7 @@ pub struct Problem14;
 
 impl Problem for Problem14 {
     fn run(&self) {
-        println!("  ├─ Problem 14 - Crucial Crafting");
+        println!("  │  ├─ Problem 14 - Crucial Crafting");
 
         let path = "input/codyssi/journey_to_atlantis/P14.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -18,7 +18,7 @@ impl Problem for Problem14 {
                 .then(next.cost.cmp(&prev.cost))
         });
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             sorted
                 .iter()
                 .take(5)
@@ -26,8 +26,8 @@ impl Problem for Problem14 {
                 .sum::<u32>()
         );
 
-        //println!("  │  ├─ Part 2: {}", );
-        //println!("  │  └─ Part 3: {}", );
+        //println!("  │  │  ├─  Part 2: {}", );
+        //println!("  │  │  └─  Part 3: {}", );
     }
 }
 

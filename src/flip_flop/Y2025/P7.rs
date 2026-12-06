@@ -8,13 +8,13 @@ pub struct Puzzle7;
 
 impl Puzzle for Puzzle7 {
     fn run(&self) {
-        println!("  ├─ Puzzle 7: Hyper Grids");
+        println!("  │  ├─ Puzzle 7: Hyper Grids");
 
         let path = "input/flip_flop/Y2025/P7.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             input
                 .lines()
                 .map(|l| {
@@ -26,7 +26,7 @@ impl Puzzle for Puzzle7 {
         );
 
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             input
                 .lines()
                 .map(|l| {
@@ -40,7 +40,7 @@ impl Puzzle for Puzzle7 {
                 })
                 .sum::<u64>()
         );
-        //println!("  │  └─ Part 3: {}",);
+        //println!("  │  │  └─  Part 3: {}",);
     }
 }
 

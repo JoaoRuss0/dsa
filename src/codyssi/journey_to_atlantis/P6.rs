@@ -4,7 +4,7 @@ pub struct Problem6;
 
 impl Problem for Problem6 {
     fn run(&self) {
-        println!("  ├─ Problem 6 - Lotus Scramble");
+        println!("  │  ├─ Problem 6 - Lotus Scramble");
 
         let path = "input/codyssi/journey_to_atlantis/P6.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -16,7 +16,7 @@ impl Problem for Problem6 {
             .filter(|c| c.is_alphabetic())
             .collect::<Vec<char>>();
 
-        println!("  │  ├─ Part 1: {}", uncorrupted.len());
+        println!("  │  │  ├─  Part 1: {}", uncorrupted.len());
 
         let value = |&c: &char| -> u64 {
             match c {
@@ -28,7 +28,7 @@ impl Problem for Problem6 {
 
         let sum: u64 = uncorrupted.iter().map(value).sum();
 
-        println!("  │  ├─ Part 2: {sum}");
+        println!("  │  │  ├─  Part 2: {sum}");
 
         let correct = |previous_value: u64| -> u64 {
             let corrected: i64 = previous_value as i64 * 2 - 5;
@@ -51,6 +51,6 @@ impl Problem for Problem6 {
             previous_value = new_value;
         }
 
-        println!("  │  └─ Part 3: {original_value}");
+        println!("  │  │  └─  Part 3: {original_value}");
     }
 }

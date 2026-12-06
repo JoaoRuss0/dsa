@@ -5,7 +5,7 @@ pub struct Day1;
 
 impl Day for Day1 {
     fn run(&self) {
-        println!("  ├─ Day 1 - Chronal Calibration");
+        println!("  │  ├─ Day 1 - Chronal Calibration");
 
         let path = "input/advent_of_code/Y2018/D1.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -15,7 +15,7 @@ impl Day for Day1 {
             .map(|x| x.parse::<i32>().unwrap())
             .collect::<Vec<i32>>();
 
-        println!("  │  ├─ Part 1: {}", changes.iter().sum::<i32>());
+        println!("  │  │  ├─  Part 1: {}", changes.iter().sum::<i32>());
 
         #[allow(unused_assignments)]
         let mut twice = None;
@@ -34,6 +34,6 @@ impl Day for Day1 {
             i += 1;
         }
 
-        println!("  │  └─ Part 2: {}", twice.unwrap());
+        println!("  │  │  └─  Part 2: {}", twice.unwrap());
     }
 }

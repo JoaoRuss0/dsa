@@ -4,7 +4,7 @@ pub struct Problem7;
 
 impl Problem for Problem7 {
     fn run(&self) {
-        println!("  ├─ Problem 7 - Siren Disruption");
+        println!("  │  ├─ Problem 7 - Siren Disruption");
 
         let path = "input/codyssi/journey_to_atlantis/P7.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -34,7 +34,7 @@ impl Problem for Problem7 {
         let mut test = tracks.clone();
         swaps.iter().for_each(|c| test.swap(c.0, c.1));
 
-        println!("  │  ├─ Part 1: {}", test[index]);
+        println!("  │  │  ├─  Part 1: {}", test[index]);
 
         let three_way_swap =
             |x_idx: usize, y_idx: usize, z_idx: usize, standard_2: &mut Vec<u64>| {
@@ -51,7 +51,7 @@ impl Problem for Problem7 {
             three_way_swap(swap.0, swap.1, z, &mut standard_2)
         }
 
-        println!("  │  ├─ Part 2: {}", standard_2[index]);
+        println!("  │  │  ├─  Part 2: {}", standard_2[index]);
 
         let mut highest = tracks.clone();
         swaps.iter().for_each(|&(l, r)| {
@@ -64,6 +64,6 @@ impl Problem for Problem7 {
             }
         });
 
-        println!("  │  └─ Part 3: {}", highest[index]);
+        println!("  │  │  └─  Part 3: {}", highest[index]);
     }
 }

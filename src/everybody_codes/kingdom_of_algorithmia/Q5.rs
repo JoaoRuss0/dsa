@@ -5,25 +5,28 @@ pub struct Quest5;
 
 impl Quest for Quest5 {
     fn run(&self) {
-        println!("  ├─ Quest 5 - Pseudo-Random Clap Dance");
+        println!("  │  ├─ Quest 5 - Pseudo-Random Clap Dance");
 
         let mut path = "input/everybody_codes/kingdom_of_algorithmia/Q5/P1.txt";
         let mut input = std::fs::read_to_string(path).unwrap();
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             part1(&mut get_dance_floor(&input), 10)
         );
 
         path = "input/everybody_codes/kingdom_of_algorithmia/Q5/P2.txt";
         input = std::fs::read_to_string(path).unwrap();
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             part2(&mut get_dance_floor(&input), 2024)
         );
 
         path = "input/everybody_codes/kingdom_of_algorithmia/Q5/P3.txt";
         input = std::fs::read_to_string(path).unwrap();
-        println!("  │  └─ Part 3: {}", part3(&mut get_dance_floor(&input)));
+        println!(
+            "  │  │  └─  Part 3: {}",
+            part3(&mut get_dance_floor(&input))
+        );
     }
 }
 

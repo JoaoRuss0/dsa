@@ -4,7 +4,7 @@ pub struct Day4;
 
 impl Day for Day4 {
     fn run(&self) {
-        println!("  ├─ Day 4 - Camp Cleanup");
+        println!("  │  ├─ Day 4 - Camp Cleanup");
 
         let path = "input/advent_of_code/Y2022/D4.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -34,9 +34,9 @@ impl Day for Day4 {
             .collect::<Vec<_>>();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             res.iter().filter(|r| r.0 || r.1).count()
         );
-        println!("  │  └─ Part 2: {}", res.iter().filter(|r| r.2).count());
+        println!("  │  │  └─  Part 2: {}", res.iter().filter(|r| r.2).count());
     }
 }

@@ -5,7 +5,7 @@ pub struct Problem9;
 
 impl Problem for Problem9 {
     fn run(&self) {
-        println!("  ├─ Problem 9 - Windy Bargain");
+        println!("  │  ├─ Problem 9 - Windy Bargain");
 
         let path = "input/codyssi/journey_to_atlantis/P9.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -44,7 +44,7 @@ impl Problem for Problem9 {
         let mut values = applied.values().copied().collect::<Vec<i64>>();
         values.sort();
         println!(
-            "  │  ├─ Part 1: {:?}",
+            "  │  │  ├─  Part 1: {:?}",
             values.iter().rev().take(3).sum::<i64>()
         );
 
@@ -60,7 +60,7 @@ impl Problem for Problem9 {
         values = applied.values().copied().collect::<Vec<i64>>();
         values.sort();
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             values.iter().rev().take(3).sum::<i64>()
         );
 
@@ -85,7 +85,7 @@ impl Problem for Problem9 {
         values = applied.values().copied().collect::<Vec<i64>>();
         values.sort();
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             values.iter().rev().take(3).sum::<i64>()
         );
     }

@@ -4,7 +4,7 @@ pub struct Day4;
 
 impl Day for Day4 {
     fn run(&self) {
-        println!("  ├─ Day 4 - The Ideal Stocking Stuffer");
+        println!("  │  ├─ Day 4 - The Ideal Stocking Stuffer");
 
         let path = "input/advent_of_code/Y2015/D4.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -34,7 +34,7 @@ impl Day for Day4 {
             i += 1;
         }
 
-        println!("  │  ├─ Part 1: {}", five.unwrap());
-        println!("  │  └─ Part 2: {}", six.unwrap());
+        println!("  │  │  ├─  Part 1: {}", five.unwrap());
+        println!("  │  │  └─  Part 2: {}", six.unwrap());
     }
 }

@@ -5,7 +5,7 @@ pub struct Problem10;
 
 impl Problem for Problem10 {
     fn run(&self) {
-        println!("  ├─ Problem 10 - Cyclops Chaos");
+        println!("  │  ├─ Problem 10 - Cyclops Chaos");
 
         let path = "input/codyssi/journey_to_atlantis/P10.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -33,13 +33,13 @@ impl Problem for Problem10 {
             safest = safest.min(current);
         }
 
-        println!("  │  ├─ Part 1: {safest}");
+        println!("  │  │  ├─  Part 1: {safest}");
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             find_safest_path(&grid, (0, 0), (14, 14))
         );
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             find_safest_path(&grid, (0, 0), (grid.len() - 1, grid[0].len() - 1))
         );
     }

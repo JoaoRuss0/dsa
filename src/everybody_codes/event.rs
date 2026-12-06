@@ -11,7 +11,7 @@ impl Event {
     }
 
     pub fn execute(&self) {
-        println!("{}", self.name);
+        println!("  ├─ {}", self.name);
         self.quests.iter().for_each(|quest| quest.run());
     }
 }

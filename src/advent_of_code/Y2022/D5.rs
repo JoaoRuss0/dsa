@@ -5,7 +5,7 @@ pub struct Day5;
 
 impl Day for Day5 {
     fn run(&self) {
-        println!("  ├─ Day 5 - Supply Stacks");
+        println!("  │  ├─ Day 5 - Supply Stacks");
 
         let path = "input/advent_of_code/Y2022/D5.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -16,13 +16,13 @@ impl Day for Day5 {
         moves.iter().for_each(|m| {
             crates.move_single(m);
         });
-        println!("  │  ├─ Part 1: {}", crates.header());
+        println!("  │  │  ├─  Part 1: {}", crates.header());
 
         crates = CrateStacks::from(start_state);
         moves.iter().for_each(|m| {
             crates.move_batch(m);
         });
-        println!("  │  └─ Part 2: {}", crates.header());
+        println!("  │  │  └─  Part 2: {}", crates.header());
     }
 }
 

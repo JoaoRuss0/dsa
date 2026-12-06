@@ -4,7 +4,7 @@ pub struct Problem1;
 
 impl Problem for Problem1 {
     fn run(&self) {
-        println!("  ├─ Problem 1 - Handling the Budget");
+        println!("  │  ├─ Problem 1 - Handling the Budget");
 
         let path = "input/codyssi/summer_at_the_lab/P1.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -25,8 +25,11 @@ impl Problem for Problem1 {
 
         prices.sort_by(|a, b| b.cmp(a));
 
-        println!("  │  ├─ Part 1: {}", prices.iter().sum::<u32>());
-        println!("  │  ├─ Part 2: {}", prices.iter().skip(20).sum::<u32>());
-        println!("  │  └─ Part 3: {discount}");
+        println!("  │  │  ├─  Part 1: {}", prices.iter().sum::<u32>());
+        println!(
+            "  │  │  ├─  Part 2: {}",
+            prices.iter().skip(20).sum::<u32>()
+        );
+        println!("  │  │  └─  Part 3: {discount}");
     }
 }

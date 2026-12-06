@@ -4,7 +4,7 @@ pub struct Day2;
 
 impl Day for Day2 {
     fn run(&self) {
-        println!("  ├─ Day 2 - Red-Nosed Reports");
+        println!("  │  ├─ Day 2 - Red-Nosed Reports");
 
         let path = "input/advent_of_code/Y2024/D2.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -19,7 +19,7 @@ impl Day for Day2 {
             .collect::<Vec<Vec<i32>>>();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             reports
                 .clone()
                 .into_iter()
@@ -27,7 +27,7 @@ impl Day for Day2 {
                 .count()
         );
         println!(
-            "  │  └─ Part 2: {}",
+            "  │  └─  Part 2: {}",
             reports
                 .into_iter()
                 .filter(|report| is_safe_dampener(report))

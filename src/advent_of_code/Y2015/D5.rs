@@ -8,18 +8,18 @@ pub struct Day5;
 
 impl Day for Day5 {
     fn run(&self) {
-        println!("  ├─ Day 5 - Doesn't He Have Intern-Elves For This?");
+        println!("  │  ├─ Day 5 - Doesn't He Have Intern-Elves For This?");
 
         let path = "input/advent_of_code/Y2015/D5.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
         let niceness = input.lines().map(is_nice).collect::<Vec<(bool, bool)>>();
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             niceness.iter().filter(|&&(one, _)| one).count()
         );
         println!(
-            "  │  └─ Part 2: {}",
+            "  │  │  └─  Part 2: {}",
             niceness.iter().filter(|&&(_, two)| two).count()
         );
     }

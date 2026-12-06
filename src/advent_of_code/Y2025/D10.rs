@@ -4,7 +4,7 @@ pub struct Day10;
 
 impl Day for Day10 {
     fn run(&self) {
-        println!("  ├─ Day 10 - Factory");
+        println!("  │  ├─ Day 10 - Factory");
 
         let path = "input/advent_of_code/Y2025/D10.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -12,10 +12,10 @@ impl Day for Day10 {
         let machines = input.lines().map(Machine::from).collect::<Vec<Machine>>();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             machines.iter().map(|m| m.configure() as u32).sum::<u32>()
         );
-        //println!("  │  └─ Part 2: {}", );
+        //println!("  │  │  └─  Part 2: {}", );
     }
 }
 

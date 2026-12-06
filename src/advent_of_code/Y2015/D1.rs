@@ -4,7 +4,7 @@ pub struct Day1;
 
 impl Day for Day1 {
     fn run(&self) {
-        println!("  ├─ Day 1 - Not Quite Lisp");
+        println!("  │  ├─ Day 1 - Not Quite Lisp");
 
         let path = "input/advent_of_code/Y2015/D1.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -31,7 +31,7 @@ impl Day for Day1 {
             }
         }
 
-        println!("  │  ├─ Part 1: {sum}");
-        println!("  │  └─ Part 2: {}", p_basement + 1);
+        println!("  │  │  ├─  Part 1: {sum}");
+        println!("  │  │  └─  Part 2: {}", p_basement + 1);
     }
 }

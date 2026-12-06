@@ -4,7 +4,7 @@ pub struct Problem11;
 
 impl Problem for Problem11 {
     fn run(&self) {
-        println!("  ├─ Problem 11 - Games in a Storm");
+        println!("  │  ├─ Problem 11 - Games in a Storm");
 
         let path = "input/codyssi/journey_to_atlantis/P11.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -20,12 +20,12 @@ impl Problem for Problem11 {
             .map(|&(number, base)| convert_from_custom_base(number, base))
             .collect::<Vec<u64>>();
 
-        println!("  │  ├─ Part 1: {}", base_10.iter().max().unwrap());
+        println!("  │  │  ├─  Part 1: {}", base_10.iter().max().unwrap());
 
         let sum = base_10.iter().sum();
-        println!("  │  ├─ Part 2: {}", convert_to_custom_base(sum, 68));
+        println!("  │  │  ├─  Part 2: {}", convert_to_custom_base(sum, 68));
 
-        println!("  │  └─ Part 3: {}", find_smallest_4_digit_base(sum));
+        println!("  │  │  └─  Part 3: {}", find_smallest_4_digit_base(sum));
     }
 }
 

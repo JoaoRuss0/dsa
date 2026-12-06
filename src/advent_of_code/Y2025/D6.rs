@@ -5,20 +5,20 @@ pub struct Day6;
 
 impl Day for Day6 {
     fn run(&self) {
-        println!("  ├─ Day 6 - Trash Compactor");
+        println!("  │  ├─ Day 6 - Trash Compactor");
 
         let path = "input/advent_of_code/Y2025/D6.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
         let mut problems = parse_problem(&input);
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             problems.iter().map(Problem::solve).sum::<usize>()
         );
 
         problems = parse_problem_right_to_left(&input);
         println!(
-            "  │  └─ Part 2: {}",
+            "  │  │  └─  Part 2: {}",
             problems.iter().map(Problem::solve).sum::<usize>()
         );
     }

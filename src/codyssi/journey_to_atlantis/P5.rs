@@ -5,7 +5,7 @@ pub struct Problem5;
 
 impl Problem for Problem5 {
     fn run(&self) {
-        println!("  ├─ Problem 5 - Patron Islands");
+        println!("  │  ├─ Problem 5 - Patron Islands");
 
         let path = "input/codyssi/journey_to_atlantis/P5.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -36,7 +36,7 @@ impl Problem for Problem5 {
         let (&p_c, &d_c) = distances_boat.iter().min_by(|&a, &b| a.1.cmp(b.1)).unwrap();
         let (_, &d_f) = distances_boat.iter().max_by(|&a, &b| a.1.cmp(b.1)).unwrap();
 
-        println!("  │  ├─ Part 1: {}", (d_c - d_f).abs());
+        println!("  │  │  ├─  Part 1: {}", (d_c - d_f).abs());
 
         let closest = |point: (i64, i64), points: &Vec<(i64, i64)>| -> ((i64, i64), i64) {
             let points_but_closest: Vec<(i64, i64)> =
@@ -51,7 +51,7 @@ impl Problem for Problem5 {
                 .unwrap()
         };
 
-        println!("  │  ├─ Part 2: {:?}", closest(p_c, &points).1);
+        println!("  │  │  ├─  Part 2: {:?}", closest(p_c, &points).1);
 
         let mut to_visit: Vec<(i64, i64)> = points.clone();
 
@@ -70,6 +70,6 @@ impl Problem for Problem5 {
         }
         distance_sum += distance(current, to_visit[0]);
 
-        println!("  │  └─ Part 3: {distance_sum}");
+        println!("  │  │  └─  Part 3: {distance_sum}");
     }
 }

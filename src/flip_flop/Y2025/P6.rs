@@ -4,7 +4,7 @@ pub struct Puzzle6;
 
 impl Puzzle for Puzzle6 {
     fn run(&self) {
-        println!("  ├─ Puzzle 6: Bird Spotters");
+        println!("  │  ├─ Puzzle 6: Bird Spotters");
 
         let path = "input/flip_flop/Y2025/P6.txt";
         let input = std::fs::read_to_string(path).unwrap();
@@ -28,11 +28,11 @@ impl Puzzle for Puzzle6 {
 
         let mut simulation = Simulation::new(grid, birds);
         simulation.simulate(100);
-        println!("  │  ├─ Part 1: {}", simulation.snap_picture());
+        println!("  │  │  ├─  Part 1: {}", simulation.snap_picture());
 
         simulation.reset();
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             (0..1000)
                 .map(|_| {
                     simulation.simulate(3600);
@@ -43,7 +43,7 @@ impl Puzzle for Puzzle6 {
 
         simulation.reset();
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             (0..1000)
                 .map(|_| {
                     simulation.simulate(31556926);

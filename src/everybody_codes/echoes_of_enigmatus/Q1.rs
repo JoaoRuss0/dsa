@@ -5,13 +5,13 @@ pub struct Quest1;
 
 impl Quest for Quest1 {
     fn run(&self) {
-        println!("  ├─ Quest 1 - EniCode");
+        println!("  │  ├─ Quest 1 - EniCode");
 
         let mut path = "input/everybody_codes/echoes_of_enigmatus/Q1/P1.txt";
         let mut input = std::fs::read_to_string(path).unwrap();
 
         println!(
-            "  │  ├─ Part 1: {}",
+            "  │  │  ├─  Part 1: {}",
             input
                 .lines()
                 .map(get_parameters)
@@ -26,7 +26,7 @@ impl Quest for Quest1 {
         input = std::fs::read_to_string(path).unwrap();
 
         println!(
-            "  │  ├─ Part 2: {}",
+            "  │  │  ├─  Part 2: {}",
             input
                 .lines()
                 .map(get_parameters)
@@ -43,7 +43,7 @@ impl Quest for Quest1 {
         input = std::fs::read_to_string(path).unwrap();
 
         println!(
-            "  │  └─ Part 3: {}",
+            "  │  │  └─  Part 3: {}",
             input
                 .lines()
                 .map(get_parameters)
