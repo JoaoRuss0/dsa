@@ -13,44 +13,57 @@ impl Day for Day2 {
         let path = "input/advent_of_code/Y2026/D2.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
-        let mut counts = HashMap::new();
+        let distances = travel(&input);
 
-        let mut i: u64 = 0;
-        for c in input
-            .trim()
-            .chars()
-            .map(Pattern::try_from)
-            .filter_map(Result::ok)
-        {
-            let len = Pattern::SEQUENCE.len() as u64;
-            let curr = i % len;
-            let next = c.position() as u64;
-            i += match next.cmp(&curr) {
-                Ordering::Less => next + len - curr,
-                Ordering::Equal => len,
-                Ordering::Greater => next - curr,
-            };
-
-            *counts.entry(c).or_insert(0) += 1;
-        }
-
-        println!("  │  │  ├─  Part 1: {}", i);
-
-        let mut reordered = counts[&Red] * 6;
-        let mut possible = counts.keys().cloned().collect::<HashSet<_>>();
-        possible.remove(&Red);
-        let mut last = Red;
-
-        while let Some(curr) = last.furthest(&possible) {
-            reordered += (Pattern::SEQUENCE.len() - last.position() + curr.position())
-                % Pattern::SEQUENCE.len();
-            reordered += (counts[&curr] - 1) * 6;
-            possible.remove(&curr);
-            last = curr;
-        }
-
-        println!("  │  │  └─  Part 2: {}", reordered);
+        println!("  │  │  ├─  Part 1: {}", distances.original);
+        println!("  │  │  └─  Part 2: {}", distances.rearranged);
     }
+}
+
+fn travel(program: &str) -> Distances {
+    let mut counts = HashMap::new();
+
+    let mut i: u64 = 0;
+    for c in program
+        .trim()
+        .chars()
+        .map(Pattern::try_from)
+        .filter_map(Result::ok)
+    {
+        let len = Pattern::SEQUENCE.len() as u64;
+        let curr = i % len;
+        let next = c.position() as u64;
+        i += match next.cmp(&curr) {
+            Ordering::Less => next + len - curr,
+            Ordering::Equal => len,
+            Ordering::Greater => next - curr,
+        };
+
+        *counts.entry(c).or_insert(0) += 1;
+    }
+
+    let mut reordered = counts.get(&Red).copied().unwrap_or(0) * 6;
+    let mut possible = counts.keys().cloned().collect::<HashSet<_>>();
+    possible.remove(&Red);
+    let mut last = Red;
+
+    while let Some(curr) = last.furthest(&possible) {
+        reordered +=
+            (Pattern::SEQUENCE.len() - last.position() + curr.position()) % Pattern::SEQUENCE.len();
+        reordered += (counts[&curr] - 1) * 6;
+        possible.remove(&curr);
+        last = curr;
+    }
+
+    Distances {
+        original: i,
+        rearranged: reordered,
+    }
+}
+
+struct Distances {
+    original: u64,
+    rearranged: usize,
 }
 
 #[derive(Ord, PartialOrd, Eq, PartialEq, Hash, Clone, Copy)]
@@ -100,5 +113,50 @@ impl TryFrom<char> for Pattern {
             'v' => Ok(Violet),
             other => Err(other),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn distance_obbvb() {
+        assert_eq!(16, travel("obbvb").original);
+    }
+
+    #[test]
+    fn distance_roygbv() {
+        assert_eq!(11, travel("roygbv").original);
+    }
+
+    #[test]
+    fn distance_vbgyor() {
+        assert_eq!(30, travel("vbgyor").original);
+    }
+
+    #[test]
+    fn distance_vvvvvv() {
+        assert_eq!(35, travel("vvvvvv").original);
+    }
+
+    #[test]
+    fn rearranged_distance_rybryb() {
+        assert_eq!(32, travel("rybryb").rearranged);
+    }
+
+    #[test]
+    fn rearranged_distance_vrvbvg() {
+        assert_eq!(33, travel("vrvbvg").rearranged);
+    }
+
+    #[test]
+    fn rearranged_distance_groovyyoyo() {
+        assert_eq!(55, travel("groovyyoyo").rearranged);
+    }
+
+    #[test]
+    fn rearranged_distance_roygbv_three_times() {
+        assert_eq!(103, travel("roygbvroygbvroygbv").rearranged);
     }
 }

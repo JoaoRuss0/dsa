@@ -9,14 +9,15 @@ impl Day for Day3 {
         let path = "input/advent_of_code/Y2026/D3.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
-        let count = count_squares(&Grid::from(&input));
+        let count = count_squares(&input);
 
-        println!("  │  │  ├─  Part 1: {}", count.same_row);
-        println!("  │  │  └─  Part 2: {}", count.other_row);
+        println!("  │  │  ├─  Part 1: {}", count.upright);
+        println!("  │  │  └─  Part 2: {}", count.any_rotation);
     }
 }
 
-fn count_squares(grid: &Grid) -> SquareCount {
+fn count_squares(input: &str) -> SquareCount {
+    let grid = Grid::from(input);
     let mut count = SquareCount::default();
 
     for i in 0..grid.height {
@@ -48,9 +49,9 @@ fn count_squares(grid: &Grid) -> SquareCount {
                         && *m == '#'
                     {
                         if i == k {
-                            count.same_row += 1
+                            count.upright += 1
                         }
-                        count.other_row += 1
+                        count.any_rotation += 1
                     }
                 }
             }
@@ -62,8 +63,8 @@ fn count_squares(grid: &Grid) -> SquareCount {
 
 #[derive(Default)]
 struct SquareCount {
-    same_row: usize,
-    other_row: usize,
+    upright: usize,
+    any_rotation: usize,
 }
 
 struct Grid {
@@ -93,8 +94,8 @@ impl Grid {
     }
 }
 
-impl From<&String> for Grid {
-    fn from(input: &String) -> Self {
+impl From<&str> for Grid {
+    fn from(input: &str) -> Self {
         let inner: Vec<Vec<char>> = input.lines().map(|s| s.chars().collect()).collect();
         let height = inner.len();
         let width = inner[0].len();
@@ -157,7 +158,7 @@ mod tests {
 
     fn count(map: &str) -> SquareCount {
         let rows: Vec<&str> = map.split_whitespace().collect();
-        count_squares(&Grid::from(&rows.join("\n")))
+        count_squares(&rows.join("\n"))
     }
 
     #[test]
@@ -169,7 +170,7 @@ mod tests {
             .....
             #...#
         ";
-        assert_eq!(1, count(map).same_row);
+        assert_eq!(1, count(map).upright);
     }
 
     #[test]
@@ -181,7 +182,7 @@ mod tests {
             .#..#
             .....
         ";
-        assert_eq!(1, count(map).same_row);
+        assert_eq!(1, count(map).upright);
     }
 
     #[test]
@@ -193,7 +194,7 @@ mod tests {
             .##..
             .....
         ";
-        assert_eq!(1, count(map).same_row);
+        assert_eq!(1, count(map).upright);
     }
 
     #[test]
@@ -205,7 +206,7 @@ mod tests {
             .#.#.
             .##.#
         ";
-        assert_eq!(1, count(map).same_row);
+        assert_eq!(1, count(map).upright);
     }
 
     #[test]
@@ -216,7 +217,7 @@ mod tests {
             .##.
             #..#
         ";
-        assert_eq!(2, count(map).same_row);
+        assert_eq!(2, count(map).upright);
     }
 
     #[test]
@@ -228,7 +229,7 @@ mod tests {
             .....
             #.#.#
         ";
-        assert_eq!(2, count(map).same_row);
+        assert_eq!(2, count(map).upright);
     }
 
     #[test]
@@ -242,7 +243,7 @@ mod tests {
             .......
             ..#...#
         ";
-        assert_eq!(2, count(map).same_row);
+        assert_eq!(2, count(map).upright);
     }
 
     #[test]
@@ -254,7 +255,7 @@ mod tests {
             #.##.
             ..##.
         ";
-        assert_eq!(2, count(map).same_row);
+        assert_eq!(2, count(map).upright);
     }
 
     #[test]
@@ -266,7 +267,7 @@ mod tests {
             .....
             #.#.#
         ";
-        assert_eq!(5, count(map).same_row);
+        assert_eq!(5, count(map).upright);
     }
 
     #[test]
@@ -278,7 +279,7 @@ mod tests {
             #####
             #####
         ";
-        assert_eq!(30, count(map).same_row);
+        assert_eq!(30, count(map).upright);
     }
 
     #[test]
@@ -290,7 +291,7 @@ mod tests {
             .....
             #...#
         ";
-        assert_eq!(1, count(map).other_row);
+        assert_eq!(1, count(map).any_rotation);
     }
 
     #[test]
@@ -302,7 +303,7 @@ mod tests {
             #....
             ...#.
         ";
-        assert_eq!(1, count(map).other_row);
+        assert_eq!(1, count(map).any_rotation);
     }
 
     #[test]
@@ -314,7 +315,7 @@ mod tests {
             .....
             ..#..
         ";
-        assert_eq!(1, count(map).other_row);
+        assert_eq!(1, count(map).any_rotation);
     }
 
     #[test]
@@ -328,7 +329,7 @@ mod tests {
             .......
             ..#....
         ";
-        assert_eq!(1, count(map).other_row);
+        assert_eq!(1, count(map).any_rotation);
     }
 
     #[test]
@@ -342,7 +343,7 @@ mod tests {
             .......
             #..#..#
         ";
-        assert_eq!(6, count(map).other_row);
+        assert_eq!(6, count(map).any_rotation);
     }
 
     #[test]
@@ -356,7 +357,7 @@ mod tests {
             ..#....
             ....#..
         ";
-        assert_eq!(6, count(map).other_row);
+        assert_eq!(6, count(map).any_rotation);
     }
 
     #[test]
@@ -368,7 +369,7 @@ mod tests {
             .#.#.
             .##.#
         ";
-        assert_eq!(5, count(map).other_row);
+        assert_eq!(5, count(map).any_rotation);
     }
 
     #[test]
@@ -382,6 +383,6 @@ mod tests {
             #######
             #######
         ";
-        assert_eq!(196, count(map).other_row);
+        assert_eq!(196, count(map).any_rotation);
     }
 }
