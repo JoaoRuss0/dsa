@@ -53,10 +53,10 @@ fn middles(updates: Vec<Vec<usize>>) -> usize {
 fn correctly_ordered(update: &[usize], rules: &HashMap<usize, HashSet<usize>>) -> bool {
     for i in 0..update.len() - 1 {
         for j in i..update.len() {
-            if let Some(after_next) = rules.get(&update[j]) {
-                if after_next.contains(&update[i]) {
-                    return false;
-                }
+            if let Some(after_next) = rules.get(&update[j])
+                && after_next.contains(&update[i])
+            {
+                return false;
             }
         }
     }
@@ -73,12 +73,12 @@ fn order(update: Vec<usize>, rules: &HashMap<usize, HashSet<usize>>) -> Vec<usiz
         let mut j = i + 1;
         let mut re_check = false;
         while j < update.len() {
-            if let Some(after_next) = rules.get(&update[j]) {
-                if after_next.contains(&update[i]) {
-                    update.swap(i, j);
-                    re_check = true;
-                    break;
-                }
+            if let Some(after_next) = rules.get(&update[j])
+                && after_next.contains(&update[i])
+            {
+                update.swap(i, j);
+                re_check = true;
+                break;
             }
             j += 1;
         }

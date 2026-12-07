@@ -1,5 +1,5 @@
-use crate::advent_of_code::day::Day;
 use crate::advent_of_code::Y2026::days::D2::Pattern::{Blue, Green, Orange, Red, Violet, Yellow};
+use crate::advent_of_code::day::Day;
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 use std::convert::TryFrom;
@@ -46,7 +46,7 @@ impl Day for Day2 {
                 % Pattern::SEQUENCE.len();
             reordered += (counts[&curr] - 1) * 6;
             possible.remove(&curr);
-            last = curr.clone();
+            last = curr;
         }
 
         println!("  │  │  └─  Part 2: {}", reordered);

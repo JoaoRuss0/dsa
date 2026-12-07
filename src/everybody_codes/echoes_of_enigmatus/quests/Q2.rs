@@ -246,17 +246,16 @@ impl TreeNode {
             });
         }
 
-        if let Some(left) = &borrowed.left {
-            if let Some(r) = TreeNode::find(&Rc::clone(left), value, Some(Rc::clone(node)), true) {
-                return Some(r);
-            }
+        if let Some(left) = &borrowed.left
+            && let Some(r) = TreeNode::find(&Rc::clone(left), value, Some(Rc::clone(node)), true)
+        {
+            return Some(r);
         }
 
-        if let Some(right) = &borrowed.right {
-            if let Some(r) = TreeNode::find(&Rc::clone(right), value, Some(Rc::clone(node)), false)
-            {
-                return Some(r);
-            }
+        if let Some(right) = &borrowed.right
+            && let Some(r) = TreeNode::find(&Rc::clone(right), value, Some(Rc::clone(node)), false)
+        {
+            return Some(r);
         }
 
         None

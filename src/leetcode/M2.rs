@@ -98,12 +98,7 @@ mod tests {
         let list1 = Some(Box::new(list1));
 
         let mut list2 = ListNode::new(4);
-        let mut current = &mut list2;
-
-        for val in [5] {
-            current.next = Some(Box::new(ListNode::new(val)));
-            current = current.next.as_mut().unwrap();
-        }
+        list2.next = Some(Box::new(ListNode::new(5)));
         let list2 = Some(Box::new(list2));
 
         let mut list3 = ListNode::new(5);

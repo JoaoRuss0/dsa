@@ -16,10 +16,10 @@ impl Solution {
             }
 
             let popped = stack.pop().unwrap();
-            if let Some(&closing) = brackets.get(&popped) {
-                if closing == c {
-                    continue;
-                }
+            if let Some(&closing) = brackets.get(&popped)
+                && closing == c
+            {
+                continue;
             }
             stack.push(popped);
             stack.push(c);

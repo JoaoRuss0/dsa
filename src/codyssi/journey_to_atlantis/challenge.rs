@@ -1,4 +1,3 @@
-use super::problems::*;
 use crate::codyssi::challenge::Challenge;
 
 pub const CHALLENGE: Challenge = Challenge::new(

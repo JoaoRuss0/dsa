@@ -1,4 +1,3 @@
-use clap::builder::styling::Reset;
 use crate::advent_of_code::day::Day;
 
 pub struct Day3;
@@ -22,23 +21,31 @@ fn count_squares(grid: &Grid) -> SquareCount {
 
     for i in 0..grid.height {
         for j in 0..grid.width {
-            if grid.get(j, i).is_none_or(|&v| v != '#') { continue; }
+            if grid.get(j, i).is_none_or(|&v| v != '#') {
+                continue;
+            }
 
             for k in i..grid.height {
-                for l in j+1..grid.width {
-                    if grid.get(l, k).is_none_or(|&v| v != '#') { continue; }
+                for l in j + 1..grid.width {
+                    if grid.get(l, k).is_none_or(|&v| v != '#') {
+                        continue;
+                    }
 
                     let lu = Point::new(j, i);
                     let ru = Point::new(l, k);
                     let mut vector = ru.delta(&lu);
                     vector.rotate_clockwise();
 
-                    let mut lb = lu.clone();
-                    let mut rb = ru.clone();
-                    if lb.apply(&vector).is_none() || rb.apply(&vector).is_none() { continue; }
+                    let mut lb = lu;
+                    let mut rb = ru;
+                    if lb.apply(&vector).is_none() || rb.apply(&vector).is_none() {
+                        continue;
+                    }
 
-                    if let Some(l) = grid.get(lb.x, lb.y) && *l == '#' &&
-                        let Some(m) = grid.get(rb.x, rb.y) && *m == '#'
+                    if let Some(l) = grid.get(lb.x, lb.y)
+                        && *l == '#'
+                        && let Some(m) = grid.get(rb.x, rb.y)
+                        && *m == '#'
                     {
                         if i == k {
                             count.same_row += 1
@@ -53,15 +60,10 @@ fn count_squares(grid: &Grid) -> SquareCount {
     count
 }
 
+#[derive(Default)]
 struct SquareCount {
     same_row: usize,
-    other_row: usize
-}
-
-impl Default for SquareCount {
-    fn default() -> Self {
-        SquareCount { same_row: 0, other_row: 0}
-    }
+    other_row: usize,
 }
 
 struct Grid {
@@ -71,7 +73,6 @@ struct Grid {
 }
 
 impl Grid {
-
     fn get(&self, x: usize, y: usize) -> Option<&char> {
         match x >= self.width || y >= self.height {
             true => None,
@@ -94,10 +95,14 @@ impl Grid {
 
 impl From<&String> for Grid {
     fn from(input: &String) -> Self {
-        let inner : Vec<Vec<char>> = input.lines().map(|s| s.chars().collect()).collect();
+        let inner: Vec<Vec<char>> = input.lines().map(|s| s.chars().collect()).collect();
         let height = inner.len();
         let width = inner[0].len();
-        Grid { inner, height, width }
+        Grid {
+            inner,
+            height,
+            width,
+        }
     }
 }
 
@@ -108,13 +113,15 @@ struct Point {
 }
 
 impl Point {
-
     fn new(x: usize, y: usize) -> Self {
         Point { x, y }
     }
 
     fn delta(&self, other: &Self) -> Vector {
-        Vector::new(self.x as isize - other.x as isize, self.y as isize - other.y as isize)
+        Vector::new(
+            self.x as isize - other.x as isize,
+            self.y as isize - other.y as isize,
+        )
     }
 
     fn apply(&mut self, delta: &Vector) -> Option<()> {
@@ -140,7 +147,7 @@ impl Vector {
     fn rotate_clockwise(&mut self) {
         let temp_x = self.x;
         self.x = self.y;
-        self.y = -1 * temp_x;
+        self.y = -temp_x;
     }
 }
 

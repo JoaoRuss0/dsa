@@ -1,4 +1,3 @@
-use super::puzzles::*;
 use crate::flip_flop::year::Year;
 
 pub const YEAR: Year = Year::new(
