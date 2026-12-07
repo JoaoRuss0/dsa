@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use clap::builder::styling::Reset;
 use crate::advent_of_code::day::Day;
 
 pub struct Day3;
@@ -10,32 +10,58 @@ impl Day for Day3 {
         let path = "input/advent_of_code/Y2026/D3.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
-        let grid = Grid::from(&input);
+        let count = count_squares(&Grid::from(&input));
 
-        println!("  │  │  ├─  Part 1: {}", count_squares(&grid));
-        //println!("  │  │  └─  Part 2: {}", );
+        println!("  │  │  ├─  Part 1: {}", count.same_row);
+        println!("  │  │  └─  Part 2: {}", count.other_row);
     }
 }
 
-fn count_squares(grid: &Grid) -> usize {
-    let mut squares = 0;
+fn count_squares(grid: &Grid) -> SquareCount {
+    let mut count = SquareCount::default();
 
-    for (i, r) in grid.iter().enumerate() {
-        for (j, _) in r.iter().enumerate().filter(|&(_, &c)| c == '#') {
-            for (k, _) in r.iter().enumerate().skip(j+1).filter(|&(_, &c)| c == '#') {
-                let distance = k - j;
-                let candidate_row = i+distance;
+    for i in 0..grid.height {
+        for j in 0..grid.width {
+            if grid.get(j, i).is_none_or(|&v| v != '#') { continue; }
 
-                if let Some(l) = grid.get(k, candidate_row) && *l == '#' &&
-                    let Some(m) = grid.get(j, candidate_row) && *m == '#'
-                {
-                    squares += 1;
+            for k in i..grid.height {
+                for l in j+1..grid.width {
+                    if grid.get(l, k).is_none_or(|&v| v != '#') { continue; }
+
+                    let lu = Point::new(j, i);
+                    let ru = Point::new(l, k);
+                    let mut vector = ru.delta(&lu);
+                    vector.rotate_clockwise();
+
+                    let mut lb = lu.clone();
+                    let mut rb = ru.clone();
+                    if lb.apply(&vector).is_none() || rb.apply(&vector).is_none() { continue; }
+
+                    if let Some(l) = grid.get(lb.x, lb.y) && *l == '#' &&
+                        let Some(m) = grid.get(rb.x, rb.y) && *m == '#'
+                    {
+                        if i == k {
+                            count.same_row += 1
+                        }
+                        count.other_row += 1
+                    }
                 }
             }
         }
     }
 
-    squares
+    count
+}
+
+struct SquareCount {
+    same_row: usize,
+    other_row: usize
+}
+
+impl Default for SquareCount {
+    fn default() -> Self {
+        SquareCount { same_row: 0, other_row: 0}
+    }
 }
 
 struct Grid {
@@ -56,6 +82,14 @@ impl Grid {
     fn iter(&self) -> std::slice::Iter<'_, Vec<char>> {
         self.inner.iter()
     }
+
+    fn width(&self) -> usize {
+        self.width
+    }
+
+    fn height(&self) -> usize {
+        self.height
+    }
 }
 
 impl From<&String> for Grid {
@@ -67,11 +101,54 @@ impl From<&String> for Grid {
     }
 }
 
+#[derive(Copy, Clone)]
+struct Point {
+    x: usize,
+    y: usize,
+}
+
+impl Point {
+
+    fn new(x: usize, y: usize) -> Self {
+        Point { x, y }
+    }
+
+    fn delta(&self, other: &Self) -> Vector {
+        Vector::new(self.x as isize - other.x as isize, self.y as isize - other.y as isize)
+    }
+
+    fn apply(&mut self, delta: &Vector) -> Option<()> {
+        let x = self.x.checked_add_signed(delta.x)?;
+        let y = self.y.checked_add_signed(delta.y)?;
+
+        self.x = x;
+        self.y = y;
+        Some(())
+    }
+}
+
+struct Vector {
+    x: isize,
+    y: isize,
+}
+
+impl Vector {
+    fn new(x: isize, y: isize) -> Self {
+        Vector { x, y }
+    }
+
+    fn rotate_clockwise(&mut self) {
+        let temp_x = self.x;
+        self.x = self.y;
+        self.y = -1 * temp_x;
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn count(map: &str) -> usize {
+    fn count(map: &str) -> SquareCount {
         let rows: Vec<&str> = map.split_whitespace().collect();
         count_squares(&Grid::from(&rows.join("\n")))
     }
@@ -85,7 +162,7 @@ mod tests {
             .....
             #...#
         ";
-        assert_eq!(1, count(map));
+        assert_eq!(1, count(map).same_row);
     }
 
     #[test]
@@ -97,7 +174,7 @@ mod tests {
             .#..#
             .....
         ";
-        assert_eq!(1, count(map));
+        assert_eq!(1, count(map).same_row);
     }
 
     #[test]
@@ -109,7 +186,7 @@ mod tests {
             .##..
             .....
         ";
-        assert_eq!(1, count(map));
+        assert_eq!(1, count(map).same_row);
     }
 
     #[test]
@@ -121,7 +198,7 @@ mod tests {
             .#.#.
             .##.#
         ";
-        assert_eq!(1, count(map));
+        assert_eq!(1, count(map).same_row);
     }
 
     #[test]
@@ -132,7 +209,7 @@ mod tests {
             .##.
             #..#
         ";
-        assert_eq!(2, count(map));
+        assert_eq!(2, count(map).same_row);
     }
 
     #[test]
@@ -144,7 +221,7 @@ mod tests {
             .....
             #.#.#
         ";
-        assert_eq!(2, count(map));
+        assert_eq!(2, count(map).same_row);
     }
 
     #[test]
@@ -158,7 +235,7 @@ mod tests {
             .......
             ..#...#
         ";
-        assert_eq!(2, count(map));
+        assert_eq!(2, count(map).same_row);
     }
 
     #[test]
@@ -170,7 +247,7 @@ mod tests {
             #.##.
             ..##.
         ";
-        assert_eq!(2, count(map));
+        assert_eq!(2, count(map).same_row);
     }
 
     #[test]
@@ -182,7 +259,7 @@ mod tests {
             .....
             #.#.#
         ";
-        assert_eq!(5, count(map));
+        assert_eq!(5, count(map).same_row);
     }
 
     #[test]
@@ -194,6 +271,110 @@ mod tests {
             #####
             #####
         ";
-        assert_eq!(30, count(map));
+        assert_eq!(30, count(map).same_row);
+    }
+
+    #[test]
+    fn any_rotation_one_square_at_the_corners() {
+        let map = "
+            #...#
+            .....
+            .....
+            .....
+            #...#
+        ";
+        assert_eq!(1, count(map).other_row);
+    }
+
+    #[test]
+    fn any_rotation_one_tilted_square() {
+        let map = "
+            .#...
+            ....#
+            .....
+            #....
+            ...#.
+        ";
+        assert_eq!(1, count(map).other_row);
+    }
+
+    #[test]
+    fn any_rotation_one_diamond() {
+        let map = "
+            ..#..
+            .....
+            #...#
+            .....
+            ..#..
+        ";
+        assert_eq!(1, count(map).other_row);
+    }
+
+    #[test]
+    fn any_rotation_one_large_tilted_square() {
+        let map = "
+            ....#..
+            .......
+            #......
+            .......
+            ......#
+            .......
+            ..#....
+        ";
+        assert_eq!(1, count(map).other_row);
+    }
+
+    #[test]
+    fn any_rotation_six_squares_in_an_upright_lattice() {
+        let map = "
+            #..#..#
+            .......
+            .......
+            #..#..#
+            .......
+            .......
+            #..#..#
+        ";
+        assert_eq!(6, count(map).other_row);
+    }
+
+    #[test]
+    fn any_rotation_six_squares_in_a_tilted_lattice() {
+        let map = "
+            ..#....
+            ....#..
+            .#....#
+            ...#...
+            #....#.
+            ..#....
+            ....#..
+        ";
+        assert_eq!(6, count(map).other_row);
+    }
+
+    #[test]
+    fn any_rotation_five_squares_among_other_cells() {
+        let map = "
+            #.###
+            .##.#
+            ##.##
+            .#.#.
+            .##.#
+        ";
+        assert_eq!(5, count(map).other_row);
+    }
+
+    #[test]
+    fn any_rotation_every_square_in_a_full_map() {
+        let map = "
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+        ";
+        assert_eq!(196, count(map).other_row);
     }
 }
