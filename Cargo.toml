@@ -2,7 +2,7 @@
 name = "dsa"
 version = "1.0.0"
 authors = ["João Russo <r0u6s12s18o@gmail.com>"]
-edition = "2018"
+edition = "2024"
 license = "MIT"
 description = " Solutions to various coding problems"
 
