@@ -1,0 +1,4 @@
+# Claude Code account for this repo. Copy this file to `.envrc`, paste the token
+# printed by `claude setup-token` (signed in with the other account), then run
+# `direnv allow`. Keep `.envrc` out of git: add it to `.git/info/exclude`.
+export CLAUDE_CODE_OAUTH_TOKEN=your-token-here
