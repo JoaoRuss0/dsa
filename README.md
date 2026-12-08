@@ -28,6 +28,12 @@ Jetbrains File Template:
 #set($INPUT                 = "input/$site/$group/${Kind.substring(0, 1)}$NUMBER")
 use crate::${site}::${kind}::${Kind};
 
+#if($site == "everybody_codes")
+const INPUT: &str = "${INPUT}";
+#else
+const INPUT: &str = "${INPUT}.txt";
+#end
+
 pub struct ${Kind}${NUMBER};
 
 impl ${Kind} for ${Kind}${NUMBER} {
@@ -39,11 +45,10 @@ impl ${Kind} for ${Kind}${NUMBER} {
 #end
 
 #if($site == "everybody_codes")
-        let path = "${INPUT}/P1.txt";
+        let input = std::fs::read_to_string(format!("{INPUT}/P1.txt")).unwrap();
 #else
-        let path = "${INPUT}.txt";
+        let input = std::fs::read_to_string(INPUT).unwrap();
 #end
-        let input = std::fs::read_to_string(path).unwrap();
 
         println!("  │  │  ├─  Part 1: {}", );
 #if($site == "advent_of_code")

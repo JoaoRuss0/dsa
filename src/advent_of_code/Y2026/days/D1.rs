@@ -1,14 +1,15 @@
 use crate::advent_of_code::day::Day;
 use std::collections::{BTreeSet, HashMap};
 
+const INPUT: &str = "input/advent_of_code/Y2026/D1.txt";
+
 pub struct Day1;
 
 impl Day for Day1 {
     fn run(&self) {
         println!("  │  ├─ Day 1 - Dusty Shed");
 
-        let path = "input/advent_of_code/Y2026/D1.txt";
-        let input = std::fs::read_to_string(path).unwrap();
+        let input = std::fs::read_to_string(INPUT).unwrap();
 
         let products = id_products(&input);
 
@@ -87,5 +88,20 @@ mod tests {
     #[test]
     fn product_of_the_three_least_common_ids() {
         assert_eq!(193050, example().least_common);
+    }
+
+    fn my_input() -> Products {
+        let input = std::fs::read_to_string(INPUT).unwrap();
+        id_products(&input)
+    }
+
+    #[test]
+    fn part_1_with_my_input() {
+        assert_eq!(369234600, my_input().most_common);
+    }
+
+    #[test]
+    fn part_2_with_my_input() {
+        assert_eq!(449414595, my_input().least_common);
     }
 }

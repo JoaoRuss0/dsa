@@ -4,14 +4,15 @@ use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 use std::convert::TryFrom;
 
+const INPUT: &str = "input/advent_of_code/Y2026/D2.txt";
+
 pub struct Day2;
 
 impl Day for Day2 {
     fn run(&self) {
         println!("  │  ├─ Day 2 - Fulminating Farmland");
 
-        let path = "input/advent_of_code/Y2026/D2.txt";
-        let input = std::fs::read_to_string(path).unwrap();
+        let input = std::fs::read_to_string(INPUT).unwrap();
 
         let distances = travel(&input);
 
@@ -158,5 +159,20 @@ mod tests {
     #[test]
     fn rearranged_distance_roygbv_three_times() {
         assert_eq!(103, travel("roygbvroygbvroygbv").rearranged);
+    }
+
+    fn my_input() -> Distances {
+        let input = std::fs::read_to_string(INPUT).unwrap();
+        travel(&input)
+    }
+
+    #[test]
+    fn part_1_with_my_input() {
+        assert_eq!(3963, my_input().original);
+    }
+
+    #[test]
+    fn part_2_with_my_input() {
+        assert_eq!(6427, my_input().rearranged);
     }
 }

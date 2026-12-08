@@ -1,13 +1,14 @@
 use crate::advent_of_code::day::Day;
 
+const INPUT: &str = "input/advent_of_code/Y2026/D3.txt";
+
 pub struct Day3;
 
 impl Day for Day3 {
     fn run(&self) {
         println!("  │  ├─ Day 3 - Foggy Forest");
 
-        let path = "input/advent_of_code/Y2026/D3.txt";
-        let input = std::fs::read_to_string(path).unwrap();
+        let input = std::fs::read_to_string(INPUT).unwrap();
 
         let count = count_squares(&input);
 
@@ -384,5 +385,20 @@ mod tests {
             #######
         ";
         assert_eq!(196, count(map).any_rotation);
+    }
+
+    fn my_input() -> SquareCount {
+        let input = std::fs::read_to_string(INPUT).unwrap();
+        count_squares(&input)
+    }
+
+    #[test]
+    fn part_1_with_my_input() {
+        assert_eq!(279, my_input().upright);
+    }
+
+    #[test]
+    fn part_2_with_my_input() {
+        assert_eq!(1110, my_input().any_rotation);
     }
 }
