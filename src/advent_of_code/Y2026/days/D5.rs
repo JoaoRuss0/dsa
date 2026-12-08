@@ -10,12 +10,23 @@ impl Day for Day5 {
         println!("  │  ├─ Day 5 - Rhythmic Factory");
 
         let input = std::fs::read_to_string(INPUT).unwrap();
-        println!("  │  │  ├─  Part 1: {}", combine(&input));
-        //println!("  │  │  └─  Part 2: {}", );
+        println!("  │  │  ├─  Part 1: {}", combine_up_to_iterations(&input));
+        println!(
+            "  │  │  └─  Part 2: {}",
+            combine_infinitely_conditionally(&input)
+        );
     }
 }
 
-fn combine(input: &str) -> usize {
+fn combine_up_to_iterations(input: &str) -> usize {
+    combine(input, 3, |_| true)
+}
+
+fn combine_infinitely_conditionally(input: &str) -> usize {
+    combine(input, usize::MAX, |n| n.checked_ilog10().unwrap_or(0) < 4)
+}
+
+fn combine(input: &str, iterations: usize, process_if: fn(&usize) -> bool) -> usize {
     let buttons = input
         .split_whitespace()
         .map(Button::try_from)
@@ -24,12 +35,19 @@ fn combine(input: &str) -> usize {
 
     let mut numbers = HashSet::from([0]);
 
-    for _ in 0..3 {
+    for _ in 0..iterations {
         let new = numbers
             .iter()
             .flat_map(|&n| buttons.iter().map(move |b| b.apply(n)))
+            .filter(process_if)
             .collect::<HashSet<usize>>();
+
+        let processed = new.difference(&numbers).count();
         numbers.extend(new);
+
+        if processed == 0 {
+            break;
+        }
     }
 
     numbers.iter().sum()
@@ -113,7 +131,18 @@ mod tests {
 
     #[test]
     fn sum_of_example_results() {
-        assert_eq!(4268, combine("[9] [*9] [/2] [1->9] [oct] [bksp]"));
+        assert_eq!(
+            4268,
+            combine_up_to_iterations("[9] [*9] [/2] [1->9] [oct] [bksp]")
+        );
+    }
+
+    #[test]
+    fn sum_of_example_results_infinitely() {
+        assert_eq!(
+            35332647,
+            combine_infinitely_conditionally("[9] [*9] [/2] [1->9] [oct] [bksp]")
+        );
     }
 
     fn press(displayed: usize, button: &str) -> usize {
@@ -163,6 +192,6 @@ mod tests {
 
     #[test]
     fn part_1_with_my_input() {
-        assert_eq!(22644, combine(&my_input()));
+        assert_eq!(22644, combine_up_to_iterations(&my_input()));
     }
 }
