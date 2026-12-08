@@ -34,18 +34,19 @@ fn combine(input: &str, iterations: usize, process_if: fn(&usize) -> bool) -> us
         .collect::<Vec<Button>>();
 
     let mut numbers = HashSet::from([0]);
+    let mut frontier = numbers.clone();
 
     for _ in 0..iterations {
-        let new = numbers
+        let new = frontier
             .iter()
             .flat_map(|&n| buttons.iter().map(move |b| b.apply(n)))
             .filter(process_if)
             .collect::<HashSet<usize>>();
 
-        let processed = new.difference(&numbers).count();
-        numbers.extend(new);
+        frontier = new.difference(&numbers).copied().collect();
+        numbers.extend(&frontier);
 
-        if processed == 0 {
+        if frontier.is_empty() {
             break;
         }
     }
@@ -193,5 +194,10 @@ mod tests {
     #[test]
     fn part_1_with_my_input() {
         assert_eq!(22644, combine_up_to_iterations(&my_input()));
+    }
+
+    #[test]
+    fn part_2_with_my_input() {
+        assert_eq!(39659180, combine_infinitely_conditionally(&my_input()));
     }
 }
