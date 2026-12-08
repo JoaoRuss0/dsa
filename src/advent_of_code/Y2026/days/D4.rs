@@ -1,4 +1,3 @@
-use std::process::id;
 use crate::advent_of_code::day::Day;
 
 pub struct Day4;
@@ -10,33 +9,41 @@ impl Day for Day4 {
         let path = "input/advent_of_code/Y2026/D4.txt";
         let input = std::fs::read_to_string(path).unwrap();
 
-        println!("  │  │  ├─  Part 1: {}", input.lines().filter(|l| !l.is_empty()).map(min_instructions).sum::<usize>());
-        //println!("  │  │  └─  Part 2: {}", );
+        println!(
+            "  │  │  ├─  Part 1: {}",
+            input
+                .lines()
+                .filter(|l| !l.is_empty())
+                .map(min_instructions)
+                .sum::<usize>()
+        );
+        println!(
+            "  │  │  └─  Part 2: {}",
+            min_instructions(&input.lines().collect::<String>())
+        );
     }
 }
 
 fn min_instructions(barcode: &str) -> usize {
-
     let barcode_s = barcode.as_bytes();
     let len = barcode.len();
     'bump_split_size: for i in 1..=len {
-
-        let mut chars_for_pos = vec![0; i];
-        (0..i).into_iter().for_each(|j| {chars_for_pos[j] += barcode_s[j];});
-
+        let mut seen_for_pattern = barcode_s[0..i].to_vec();
         let splits = len.div_ceil(i);
 
         'verify_splits: for s in 1..splits {
-            for j in 0..i {
-                let idx = i*s + j;
-                if idx >= len { break 'verify_splits; }
+            for (j, seen) in seen_for_pattern.iter_mut().enumerate().take(i) {
+                let idx = i * s + j;
+                if idx >= len {
+                    break 'verify_splits;
+                }
 
-                if !(chars_for_pos[j] == '?' as u8 || barcode_s[idx] == '?' as u8 || barcode_s[idx] == chars_for_pos[j]) {
+                if *seen != b'?' && barcode_s[idx] != b'?' && barcode_s[idx] != *seen {
                     continue 'bump_split_size;
                 }
 
-                if barcode_s[idx] != '?' as u8 {
-                    chars_for_pos[j] = barcode_s[idx];
+                if barcode_s[idx] != b'?' {
+                    *seen = barcode_s[idx];
                 }
             }
         }
@@ -83,6 +90,12 @@ mod tests {
     #[test]
     fn total_of_example() {
         let example = "rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???";
+        assert_eq!(16, example.lines().map(min_instructions).sum::<usize>());
+    }
+
+    #[test]
+    fn one_barcode() {
+        let example = "rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r";
         assert_eq!(16, example.lines().map(min_instructions).sum::<usize>());
     }
 }
