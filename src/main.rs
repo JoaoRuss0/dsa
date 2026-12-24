@@ -7,9 +7,9 @@ use dsa::website::Website;
 fn main() {
     let websites: Vec<Box<dyn Website>> = vec![
         Box::new(AdventOfCode),
-        Box::new(Codyssi),
-        Box::new(EverybodyCodes),
-        Box::new(FlipFlop),
+        //Box::new(Codyssi),
+        //Box::new(EverybodyCodes),
+        //Box::new(FlipFlop),
     ];
 
     websites.iter().for_each(|website| website.execute());
